@@ -1,126 +1,129 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { FaGithub } from "react-icons/fa";
 
 const projects = [
   {
-    title: "Fixora Service Booking",
-    desc: "A modern service-booking experience with strong conversion-focused UX, clear user flows, and a polished visual system.",
-    link: "https://fixora-client.vercel.app/",
-    live: "https://fixora-client.vercel.app/",
-    tags: ["React", "UI Design", "Frontend"],
+    title: "LearnHub",
+    category: "Backend System",
+    subtitle: "E-Learning Management System",
+    description:
+      "A scalable backend architecture for e-learning platforms featuring course administration, role-based access control, secure JWT authentication, and structured RESTful API endpoints.",
+    tags: ["Node.js", "Express.js", "MongoDB", "JWT", "REST API"],
+    link: "https://github.com/deekshith0803/LearnHub-Backend-E-Learning-Management-System",
   },
   {
-    title: "GreenCart Commerce",
-    desc: "An e-commerce storefront designed for smooth browsing, product discovery, and a refined shopping experience.",
-    link: "https://github.com/deekshith0803/GreenCart-E-commerce",
-    live: null,
-    tags: ["HTML", "CSS", "JavaScript"],
+    title: "CineTrack",
+    category: "Web Application",
+    subtitle: "Movie & Series Tracker",
+    description:
+      "A responsive media tracking application designed for cinematic discovery, personalized watchlists, and browsing trending entertainment powered by the TMDB API.",
+    tags: ["React", "JavaScript", "Tailwind CSS", "TMDB API"],
+    link: "https://github.com/deekshith0803/CineTrack-Movie-Series-Tracker",
   },
   {
-    title: "Secure Auth System",
-    desc: "A backend-driven authentication foundation built with secure session handling, protected routes, and user management logic.",
-    link: "https://github.com/deekshith0803/Authentification-system",
-    live: null,
-    tags: ["Node.js", "Express", "MongoDB"],
-  },
-  {
-    title: "Interactive Portfolio UI",
-    desc: "A visually rich personal portfolio experience focused on motion, storytelling, and premium presentation.",
-    link: "https://github.com/deekshith0803/portfolio-",
-    live: null,
-    tags: ["React", "Framer Motion", "Tailwind"],
-  },
-  {
-    title: "Job Board Platform",
-    desc: "A structured listing experience designed to present opportunities clearly and improve the browsing experience.",
-    link: "https://github.com/deekshith0803/job-board-website",
-    live: null,
-    tags: ["HTML", "CSS", "Frontend"],
-  },
-  {
-    title: "Brand-inspired UI Clone",
-    desc: "A polished static experience exploring typography, layout balance, and brand-led visual storytelling.",
-    link: "https://github.com/deekshith0803/parle_frooti",
-    live: null,
-    tags: ["HTML", "CSS", "Design"],
+    title: "Fixora",
+    category: "Full-Stack Platform",
+    subtitle: "Service Booking Platform",
+    description:
+      "An on-demand service-booking platform connecting clients with skilled professionals, built with structured booking workflows, responsive UI, and full-stack database management.",
+    tags: ["React", "Node.js", "Express.js", "MongoDB"],
+    link: "https://github.com/deekshith0803/Service-booking-platform",
   },
 ];
 
 const Projects = () => {
   return (
-    <section id="projects" className="relative py-20 lg:py-32">
-      <div className="container mx-auto px-6">
+    <section id="projects" className="py-24 lg:py-32 border-t border-white/[0.08] bg-[#0E1013]">
+      <div className="max-w-6xl mx-auto px-6">
+        {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="mb-16 flex flex-col items-center text-center"
+          transition={{ duration: 0.5, ease: [0.21, 0.47, 0.32, 0.98] }}
+          className="mb-14 sm:mb-18 max-w-2xl"
         >
-          <span className="mb-4 block text-sm font-semibold uppercase tracking-[0.3em] text-accent-gold">
-            02
-          </span>
-          <h2 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-normal uppercase leading-none tracking-[0.05em] text-text-primary">
-            Projects
+          <div className="inline-flex items-center gap-2 mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#D6C795]" />
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D6C795]">
+              Featured Projects
+            </span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#F5F5F7] mb-4">
+            Selected Works
           </h2>
+          <p className="text-base text-[#9CA0AC] leading-relaxed">
+            Focused software engineering projects spanning backend systems architecture,
+            dynamic frontend applications, and full-stack service workflows.
+          </p>
         </motion.div>
 
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {/* Project Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {projects.map((project, index) => (
             <motion.article
-              key={index}
-              initial={{ opacity: 0, y: 50 }}
+              key={project.title}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: index * 0.12 }}
-              whileHover={{ y: -10, scale: 1.01 }}
-              className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-white/10 bg-gradient-to-br from-white/10 to-white/5 p-8 shadow-[0_20px_80px_rgba(0,0,0,0.25)] backdrop-blur-2xl"
+              transition={{
+                duration: 0.5,
+                delay: index * 0.1,
+                ease: [0.21, 0.47, 0.32, 0.98],
+              }}
+              className="group bg-[#15171C] rounded-2xl border border-white/[0.08] p-7 flex flex-col justify-between hover:border-[#D6C795]/60 hover:bg-[#181B21] transition-all duration-300 shadow-sm"
             >
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(223,184,82,0.15),_transparent_48%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-              <div className="absolute left-0 top-0 h-[2px] w-full origin-left scale-x-0 bg-gradient-to-r from-transparent via-accent-gold to-transparent transition-transform duration-500 group-hover:scale-x-100" />
-              <div className="relative flex-1">
-                <div className="mb-6 flex items-center justify-between">
-                  <span className="rounded-full border border-white/10 bg-black/25 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.25em] text-text-secondary">
-                    Featured
-                  </span>
-                  <span className="text-sm text-accent-gold">0{index + 1}</span>
+              <div>
+                {/* Meta Top Line */}
+                <div className="flex items-center justify-between text-xs font-mono mb-5 pb-3.5 border-b border-white/[0.06]">
+                  <span className="text-[#D6C795] font-medium">{project.category}</span>
+                  <span className="text-[#656872]">0{index + 1}</span>
                 </div>
-                <h3 className="mb-4 font-display text-2xl font-bold uppercase leading-tight tracking-[0.04em] text-white transition-colors duration-300 group-hover:text-accent-gold">
+
+                {/* Title & Subtitle */}
+                <h3 className="text-xl font-semibold text-[#F5F5F7] group-hover:text-[#D6C795] transition-colors mb-1.5">
                   {project.title}
                 </h3>
-                <p className="mb-8 flex-1 text-base leading-relaxed text-text-secondary">
-                  {project.desc}
+                <p className="text-xs font-medium text-[#9CA0AC] mb-4 font-mono">
+                  {project.subtitle}
                 </p>
-                <div className="mb-7 flex flex-wrap gap-2">
+
+                {/* Description */}
+                <p className="text-sm text-[#9CA0AC] leading-relaxed mb-6 font-normal">
+                  {project.description}
+                </p>
+              </div>
+
+              <div>
+                {/* Tech Tags */}
+                <div className="flex flex-wrap gap-1.5 mb-6">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-text-secondary"
+                      className="px-2.5 py-1 rounded bg-white/[0.05] border border-white/[0.08] text-[11px] font-mono text-[#9CA0AC]"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
-                <div className="mt-auto flex items-center justify-between">
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.2em] text-white transition-all duration-300 hover:gap-4 hover:text-accent-gold"
-                  >
-                    View Project <span className="text-lg">→</span>
-                  </a>
-                  {project.live && (
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.2em] text-white transition-all duration-300 hover:gap-4 hover:text-accent-gold"
-                    >
-                      Live <span className="text-lg">→</span>
-                    </a>
-                  )}
-                </div>
+
+                {/* GitHub Action Link */}
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-between w-full pt-4 border-t border-white/[0.06] text-xs font-medium text-[#F5F5F7] group-hover:text-[#D6C795] transition-colors"
+                  aria-label={`View ${project.title} repository on GitHub`}
+                >
+                  <span className="flex items-center gap-2">
+                    <FaGithub className="text-sm" />
+                    <span>View Repository</span>
+                  </span>
+                  <span className="font-mono text-sm transition-transform duration-200 group-hover:translate-x-0.5">
+                    →
+                  </span>
+                </a>
               </div>
             </motion.article>
           ))}

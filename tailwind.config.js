@@ -4,48 +4,48 @@ export default {
   theme: {
     extend: {
       colors: {
-        "bg-primary": "#05070b",
-        "bg-secondary": "#0c1018",
-        "bg-card": "#111621",
-        "text-primary": "#f5f7fb",
-        "text-secondary": "#a7b0c0",
-        "text-dim": "#6e7588",
-        "accent-gold": "#f2c96b",
-        "accent-red": "#ff6b6b",
+        bg: {
+          primary: "#0E1013",
+          card: "#15171C",
+          subtle: "#1A1D24",
+        },
+        text: {
+          primary: "#F5F5F7",
+          secondary: "#9CA0AC",
+          muted: "#656872",
+        },
+        accent: {
+          DEFAULT: "#D6C795",
+          hover: "#E8DCB0",
+          subtle: "rgba(214, 199, 149, 0.12)",
+          border: "rgba(214, 199, 149, 0.28)",
+        },
+        border: {
+          subtle: "rgba(255, 255, 255, 0.08)",
+          hover: "rgba(255, 255, 255, 0.18)",
+        },
       },
       fontFamily: {
-        display: ['"Bebas Neue"', "sans-serif"],
-        body: ['"Inter"', "sans-serif"],
-      },
-      backgroundImage: {
-        "gradient-main": "linear-gradient(to bottom, #0a0a0a 0%, #1a1a1a 100%)",
+        sans: [
+          '"Inter"',
+          "-apple-system",
+          "BlinkMacSystemFont",
+          '"Segoe UI"',
+          "Roboto",
+          "sans-serif",
+        ],
+        mono: [
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "Monaco",
+          "Consolas",
+          "monospace",
+        ],
       },
       container: {
         center: true,
-        padding: "3rem",
-      },
-      keyframes: {
-        float: {
-          "0%, 100%": { transform: "translateY(0) rotate(0deg)" },
-          "50%": { transform: "translateY(-20px) rotate(10deg)" },
-        },
-        "float-reverse": {
-          "0%, 100%": { transform: "translateY(0) rotate(0deg)" },
-          "50%": { transform: "translateY(-20px) rotate(-10deg)" },
-        },
-        rotate: {
-          from: { transform: "translate(-50%, -50%) rotate(0deg)" },
-          to: { transform: "translate(-50%, -50%) rotate(360deg)" },
-        },
-        "spin-slow": {
-          from: { transform: "rotate(0deg)" },
-          to: { transform: "rotate(360deg)" },
-        },
-      },
-      animation: {
-        float: "float 6s ease-in-out infinite",
-        "float-reverse": "float-reverse 8s ease-in-out infinite",
-        "spin-slow": "spin-slow 20s linear infinite",
+        padding: "1.5rem",
       },
     },
   },

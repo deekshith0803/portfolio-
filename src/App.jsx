@@ -1,96 +1,72 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import Lenis from "lenis";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Navbar from "./components/Navbar";
-import CanvasBackground from "./components/CanvasBackground";
 import Hero from "./components/Hero";
-import About from "./components/About";
 import Projects from "./components/Projects";
+import About from "./components/About";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
-function App() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isTouchActive, setIsTouchActive] = useState(false);
+gsap.registerPlugin(ScrollTrigger);
 
+function App() {
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,
     });
 
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
+    lenis.on("scroll", ScrollTrigger.update);
 
-    requestAnimationFrame(raf);
-
-    const handleMouseMove = (event) => {
-      setMousePosition({ x: event.clientX, y: event.clientY });
+    const updateTicker = (time) => {
+      lenis.raf(time * 1000);
     };
 
-    const handleTouchMove = (event) => {
-      const touch = event.touches[0];
-      if (touch) {
-        setMousePosition({ x: touch.clientX, y: touch.clientY });
+    gsap.ticker.add(updateTicker);
+    gsap.ticker.lagSmoothing(0);
+
+    const handleAnchorClick = (e) => {
+      const anchor = e.target.closest("a[href^='#']");
+      if (anchor) {
+        const href = anchor.getAttribute("href");
+        if (href && href !== "#") {
+          const targetEl = document.querySelector(href);
+          if (targetEl) {
+            e.preventDefault();
+            lenis.scrollTo(targetEl, { duration: 1.2, offset: 0 });
+          }
+        }
       }
     };
 
-    const handleTouchStart = (event) => {
-      const touch = event.touches[0];
-      if (touch) {
-        setMousePosition({ x: touch.clientX, y: touch.clientY });
-        setIsTouchActive(true);
-      }
-    };
-
-    const handleTouchEnd = () => {
-      setIsTouchActive(false);
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("touchmove", handleTouchMove, { passive: true });
-    window.addEventListener("touchstart", handleTouchStart, { passive: true });
-    window.addEventListener("touchend", handleTouchEnd);
-    window.addEventListener("touchcancel", handleTouchEnd);
+    document.addEventListener("click", handleAnchorClick);
 
     return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("touchmove", handleTouchMove);
-      window.removeEventListener("touchstart", handleTouchStart);
-      window.removeEventListener("touchend", handleTouchEnd);
-      window.removeEventListener("touchcancel", handleTouchEnd);
+      document.removeEventListener("click", handleAnchorClick);
+      gsap.ticker.remove(updateTicker);
       lenis.destroy();
     };
   }, []);
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-bg-primary text-text-primary font-body selection:bg-accent-gold selection:text-black">
-      <div
-        className={`cursor-glow pointer-events-none fixed inset-0 z-0 overflow-hidden ${isTouchActive ? "cursor-glow-active" : ""}`}
-        style={{ left: mousePosition.x, top: mousePosition.y }}
-      />
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <div className="aurora-1"></div>
-        <div className="aurora-2"></div>
-        <div className="mesh-layer"></div>
-        <div className="bg-glow"></div>
-        <div className="bg-noise"></div>
-      </div>
-      <CanvasBackground />
-
-      <div className="relative z-10">
-        <Navbar />
+    <div className="min-h-screen bg-[#0E1013] text-[#F5F5F7]">
+      <Navbar />
+      <main>
         <Hero />
-        <About />
         <Projects />
+        <About />
         <Contact />
-        <Footer />
-      </div>
-    </main>
+      </main>
+      <Footer />
+    </div>
   );
 }
 
