@@ -1,28 +1,19 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: "class",
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
       colors: {
-        bg: {
-          primary: "#0E1013",
-          card: "#15171C",
-          subtle: "#1A1D24",
+        obsidian: {
+          DEFAULT: "#090A0E",
+          card: "#11131A",
+          elevated: "#161922",
         },
-        text: {
-          primary: "#F5F5F7",
-          secondary: "#9CA0AC",
-          muted: "#656872",
-        },
-        accent: {
+        champagne: {
           DEFAULT: "#D6C795",
-          hover: "#E8DCB0",
-          subtle: "rgba(214, 199, 149, 0.12)",
-          border: "rgba(214, 199, 149, 0.28)",
-        },
-        border: {
-          subtle: "rgba(255, 255, 255, 0.08)",
-          hover: "rgba(255, 255, 255, 0.18)",
+          light: "#EAE0BA",
+          muted: "rgba(214, 199, 149, 0.14)",
         },
       },
       fontFamily: {
@@ -31,21 +22,16 @@ export default {
           "-apple-system",
           "BlinkMacSystemFont",
           '"Segoe UI"',
-          "Roboto",
           "sans-serif",
         ],
+        serif: ['"Instrument Serif"', "Georgia", "serif"],
         mono: [
+          '"JetBrains Mono"',
           "ui-monospace",
           "SFMono-Regular",
           "Menlo",
-          "Monaco",
-          "Consolas",
           "monospace",
         ],
-      },
-      container: {
-        center: true,
-        padding: "1.5rem",
       },
     },
   },

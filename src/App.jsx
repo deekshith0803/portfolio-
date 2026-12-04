@@ -1,67 +1,22 @@
-import React, { useEffect } from "react";
-import Lenis from "lenis";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import React from "react";
+import Ambient3DCanvas from "./components/Ambient3DCanvas";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Projects from "./components/Projects";
+import TechTriangle from "./components/TechTriangle";
 import About from "./components/About";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
-gsap.registerPlugin(ScrollTrigger);
-
 function App() {
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
-
-    const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: "vertical",
-      gestureOrientation: "vertical",
-      smoothWheel: true,
-    });
-
-    lenis.on("scroll", ScrollTrigger.update);
-
-    const updateTicker = (time) => {
-      lenis.raf(time * 1000);
-    };
-
-    gsap.ticker.add(updateTicker);
-    gsap.ticker.lagSmoothing(0);
-
-    const handleAnchorClick = (e) => {
-      const anchor = e.target.closest("a[href^='#']");
-      if (anchor) {
-        const href = anchor.getAttribute("href");
-        if (href && href !== "#") {
-          const targetEl = document.querySelector(href);
-          if (targetEl) {
-            e.preventDefault();
-            lenis.scrollTo(targetEl, { duration: 1.2, offset: 0 });
-          }
-        }
-      }
-    };
-
-    document.addEventListener("click", handleAnchorClick);
-
-    return () => {
-      document.removeEventListener("click", handleAnchorClick);
-      gsap.ticker.remove(updateTicker);
-      lenis.destroy();
-    };
-  }, []);
-
   return (
-    <div className="min-h-screen bg-[#0E1013] text-[#F5F5F7]">
+    <div className="min-h-screen bg-[#090A0E] text-[#F5F5F7] relative">
+      <Ambient3DCanvas />
       <Navbar />
-      <main>
+      <main className="relative z-10">
         <Hero />
         <Projects />
+        <TechTriangle />
         <About />
         <Contact />
       </main>

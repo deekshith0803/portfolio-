@@ -1,121 +1,196 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import {
-  FaGithub,
-  FaLinkedinIn,
-  FaEnvelope,
-  FaCoffee,
-  FaCheck,
-  FaArrowRight,
-} from "react-icons/fa";
-
-const socialLinks = [
-  {
-    name: "GitHub",
-    href: "https://github.com/deekshith0803",
-    icon: FaGithub,
-    label: "github.com/deekshith0803",
-  },
-  {
-    name: "LinkedIn",
-    href: "https://www.linkedin.com/in/deekshith-m-378bb9302/",
-    icon: FaLinkedinIn,
-    label: "linkedin.com/in/deekshith-m",
-  },
-  {
-    name: "Buy Me a Coffee",
-    href: "https://buymeacoffee.com/deekshith0803",
-    icon: FaCoffee,
-    label: "buymeacoffee.com/deekshith0803",
-  },
-];
+import { ArrowUpRight, Check, Copy, Send } from "lucide-react";
+import { profile, socialLinks } from "../data/portfolio";
 
 const Contact = () => {
   const [copied, setCopied] = useState(false);
-  const email = "deekshithm321@gmail.com";
+  const [formState, setFormState] = useState({ name: "", email: "", message: "" });
+  const [submitted, setSubmitted] = useState(false);
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText(email);
+    navigator.clipboard?.writeText(profile.email);
     setCopied(true);
     setTimeout(() => setCopied(false), 2200);
   };
 
-  return (
-    <section id="contact" className="py-24 lg:py-32 border-t border-white/[0.08] bg-[#0E1013]">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="bg-[#15171C] rounded-3xl border border-white/[0.08] p-8 sm:p-14 lg:p-16 max-w-4xl mx-auto shadow-xl">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, ease: [0.21, 0.47, 0.32, 0.98] }}
-            className="text-center max-w-xl mx-auto"
-          >
-            {/* Small uppercase label */}
-            <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full bg-[#D6C795]/10 border border-[#D6C795]/30">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D6C795]" />
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D6C795]">
-                Get in Touch
-              </span>
-            </div>
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!formState.name.trim() || !formState.email.trim() || !formState.message.trim()) {
+      return;
+    }
 
-            {/* Clear Heading */}
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#F5F5F7] mb-4">
-              Let’s build something together.
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${formState.name}`);
+    const body = encodeURIComponent(
+      `Name: ${formState.name}\nEmail: ${formState.email}\n\n${formState.message}`
+    );
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    setSubmitted(true);
+    setFormState({ name: "", email: "", message: "" });
+    setTimeout(() => setSubmitted(false), 4500);
+  };
+
+  return (
+    <section
+      id="contact"
+      className="relative z-10 py-28 lg:py-36 border-t border-white/[0.08] bg-transparent overflow-hidden"
+    >
+      {/* Subtle Radial Warm Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 right-1/4 w-[520px] h-[360px] rounded-full opacity-15 blur-[130px]"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(214,199,149,0.6) 0%, transparent 72%)",
+        }}
+      />
+
+      <div className="relative z-10 max-w-6xl mx-auto px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55 }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start"
+        >
+          {/* Left Editorial Contact Info */}
+          <div className="lg:col-span-5">
+            <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#D6C795] block mb-3">
+              Contact
+            </span>
+
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#F5F5F7] mb-5 leading-[1.08]">
+              Start a{" "}
+              <span className="font-serif italic font-normal text-[#D6C795]">
+                conversation
+              </span>
+              .
             </h2>
 
-            <p className="text-base text-[#9CA0AC] leading-relaxed mb-8">
-              Whether you have an upcoming project, an engineering role to discuss,
-              or would like to connect, my inbox is always open.
+            <p className="text-sm sm:text-base text-[#9CA0AC] leading-relaxed mb-8">
+              Available for full-time engineering roles, freelance builds, or
+              discussing new web products.
             </p>
 
-            {/* Email Box & Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-10">
-              <a
-                href={`mailto:${email}`}
-                className="inline-flex items-center justify-center h-11 px-6 rounded-full bg-[#D6C795] text-[#0E1013] text-xs sm:text-sm font-semibold hover:bg-white transition-all shadow-md gap-2 w-full sm:w-auto"
-              >
-                <FaEnvelope className="text-xs" />
-                <span>Send an Email</span>
-                <FaArrowRight className="text-[10px]" />
-              </a>
-
+            <div className="mb-8">
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center justify-center h-11 px-5 rounded-full border border-white/15 bg-white/[0.05] text-[#F5F5F7] text-xs sm:text-sm font-medium hover:border-[#D6C795] hover:text-[#D6C795] hover:bg-[#D6C795]/10 transition-colors gap-2 w-full sm:w-auto"
+                className="inline-flex items-center gap-3 text-sm font-mono text-[#F5F5F7] hover:text-[#D6C795] transition-colors"
               >
                 {copied ? (
                   <>
-                    <FaCheck className="text-xs text-[#D6C795]" />
-                    <span className="text-[#D6C795]">Email Copied</span>
+                    <Check className="w-4 h-4 text-emerald-400" />
+                    <span className="text-emerald-400">Copied {profile.email}</span>
                   </>
                 ) : (
                   <>
-                    <span className="font-mono text-xs">{email}</span>
-                    <span className="text-xs text-[#9CA0AC]">(Copy)</span>
+                    <span className="underline underline-offset-4 decoration-white/20">
+                      {profile.email}
+                    </span>
+                    <Copy className="w-3.5 h-3.5 text-[#9CA0AC]" />
                   </>
                 )}
               </button>
             </div>
 
-            {/* Verified Links Grid */}
-            <div className="pt-8 border-t border-white/[0.06] flex flex-wrap items-center justify-center gap-6 text-xs">
+            <div className="flex flex-wrap items-center gap-6 pt-6 border-t border-white/[0.08]">
               {socialLinks.map((item) => (
                 <a
                   key={item.name}
                   href={item.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 text-[#9CA0AC] hover:text-[#D6C795] transition-colors"
+                  className="group inline-flex items-center gap-1 text-xs font-mono text-[#9CA0AC] hover:text-[#D6C795] transition-colors"
                 >
-                  <item.icon className="text-sm text-[#D6C795]" />
-                  <span className="font-medium">{item.name}</span>
+                  <span>{item.name}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 transition-opacity" />
                 </a>
               ))}
             </div>
-          </motion.div>
-        </div>
+          </div>
+
+          {/* Right Clean Architectural Form (Zero Nested Box Clutter) */}
+          <form onSubmit={handleSubmit} className="lg:col-span-7 space-y-7">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
+              <div>
+                <label
+                  htmlFor="contact-name"
+                  className="block text-[11px] font-mono uppercase tracking-[0.16em] text-[#656872] mb-2"
+                >
+                  01 / Name
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  required
+                  value={formState.name}
+                  onChange={(e) =>
+                    setFormState((prev) => ({ ...prev, name: e.target.value }))
+                  }
+                  placeholder="Your name"
+                  className="w-full h-11 bg-transparent border-b border-white/15 text-sm sm:text-base text-[#F5F5F7] placeholder:text-[#656872] focus:border-[#D6C795] focus:outline-none transition-colors"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-email"
+                  className="block text-[11px] font-mono uppercase tracking-[0.16em] text-[#656872] mb-2"
+                >
+                  02 / Email
+                </label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  required
+                  value={formState.email}
+                  onChange={(e) =>
+                    setFormState((prev) => ({ ...prev, email: e.target.value }))
+                  }
+                  placeholder="you@example.com"
+                  className="w-full h-11 bg-transparent border-b border-white/15 text-sm sm:text-base text-[#F5F5F7] placeholder:text-[#656872] focus:border-[#D6C795] focus:outline-none transition-colors"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-message"
+                className="block text-[11px] font-mono uppercase tracking-[0.16em] text-[#656872] mb-2"
+              >
+                03 / Message
+              </label>
+              <textarea
+                id="contact-message"
+                rows={3}
+                required
+                value={formState.message}
+                onChange={(e) =>
+                  setFormState((prev) => ({ ...prev, message: e.target.value }))
+                }
+                placeholder="Tell me about your project or opportunity..."
+                className="w-full py-2.5 bg-transparent border-b border-white/15 text-sm sm:text-base text-[#F5F5F7] placeholder:text-[#656872] focus:border-[#D6C795] focus:outline-none transition-colors resize-none"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <button
+                type="submit"
+                className="inline-flex items-center gap-2.5 h-12 px-7 rounded-full bg-[#D6C795] text-[#090A0E] text-sm font-semibold hover:bg-[#EAE0BA] transition-all shadow-[0_0_28px_-8px_rgba(214,199,149,0.5)]"
+              >
+                <Send className="w-3.5 h-3.5" />
+                <span>Send Message</span>
+              </button>
+
+              {submitted && (
+                <span className="text-xs font-mono text-emerald-400">
+                  Opening your mail client...
+                </span>
+              )}
+            </div>
+          </form>
+        </motion.div>
       </div>
     </section>
   );
