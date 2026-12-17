@@ -12,6 +12,13 @@ node_modules
 .pnp
 .pnp.js
 
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+tsconfig.tsbuildinfo
+
 # Testing
 coverage
 

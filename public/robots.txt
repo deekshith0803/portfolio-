@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://deekshithm.vercel.app/sitemap.xml
+Sitemap: https://YOUR-DOMAIN.com/sitemap.xml

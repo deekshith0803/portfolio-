@@ -7,43 +7,110 @@
 }
 
 html {
-  background-color: #090a0e;
+  background-color: #f8fafc;
   scroll-behavior: smooth;
 }
 
+html.dark {
+  background-color: #060608;
+}
+
 body {
-  background-color: #090a0e;
-  color: #f5f5f7;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background-color: rgba(214, 199, 149, 0.3);
+  background-color: rgba(56, 189, 248, 0.25);
+}
+
+html.dark ::selection {
+  background-color: rgba(186, 230, 253, 0.24);
   color: #f5f5f7;
 }
 
 :focus-visible {
-  outline: 2px solid #d6c795;
+  outline: 2px solid #0284c7;
   outline-offset: 2px;
+}
+
+html.dark :focus-visible {
+  outline: 2px solid #bae6fd;
+  outline-offset: 2px;
+}
+
+.terminal-input,
+.terminal-input:focus,
+.terminal-input:focus-visible,
+html.dark .terminal-input:focus-visible {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 
-/* 3D Perspective utilities */
-.perspective-1200 {
-  perspective: 1200px;
+@keyframes winter-snow-fall {
+  0% {
+    transform: translate3d(0, -8vh, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 14px), 50vh, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-drift, 14px) * -0.4), 108vh, 0);
+  }
 }
-.preserve-3d {
-  transform-style: preserve-3d;
+
+@keyframes owl-flap-left {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-2.5px) rotate(-14deg);
+  }
+}
+
+@keyframes owl-flap-right {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-2.5px) rotate(14deg);
+  }
+}
+
+.owl-wing-left {
+  transform-origin: 5px 12px;
+  animation: owl-flap-left 0.22s ease-in-out infinite;
+}
+
+.owl-wing-right {
+  transform-origin: 19px 12px;
+  animation: owl-flap-right 0.22s ease-in-out infinite;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
