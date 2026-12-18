@@ -1,6 +1,16 @@
-import { Link } from "react-router-dom";
+import type { Metadata } from "next";
+import Link from "next/link";
 import { ArrowLeft, ArrowRight, Clock, Snowflake } from "lucide-react";
 import { blogPosts } from "@/data/blogPosts";
+
+export const metadata: Metadata = {
+  title: "Blog & Notes",
+  description:
+    "Short technical notes by Deekshith M on full-stack development, Docker, AWS EC2 deployments, PostgreSQL, and Node.js.",
+  alternates: {
+    canonical: "/blog",
+  },
+};
 
 export default function BlogPage() {
   return (
@@ -9,7 +19,7 @@ export default function BlogPage() {
         {/* Back Home Link */}
         <div>
           <Link
-            to="/"
+            href="/"
             className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -42,7 +52,7 @@ export default function BlogPage() {
           {blogPosts.map((post) => (
             <article key={post.slug}>
               <Link
-                to={`/blog/${post.slug}`}
+                href={`/blog/${post.slug}`}
                 className="group block rounded-xl bg-white/75 dark:bg-zinc-950/65 backdrop-blur-md border border-slate-200/80 dark:border-white/10 p-6 hover:border-slate-300 dark:hover:border-white/25 transition-all duration-200 shadow-sm dark:shadow-none"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500 dark:text-zinc-400 mb-2.5">

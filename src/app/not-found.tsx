@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { ArrowLeft, Snowflake } from "lucide-react";
 
-export default function NotFoundPage() {
+export default function NotFound() {
   return (
     <div className="bg-transparent pt-28 sm:pt-32 pb-12">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
@@ -24,7 +24,7 @@ export default function NotFoundPage() {
           </p>
 
           <Link
-            to="/"
+            href="/"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-[#060608] text-xs font-semibold hover:bg-slate-800 dark:hover:bg-zinc-200 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />

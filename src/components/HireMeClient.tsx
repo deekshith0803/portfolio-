@@ -1,5 +1,7 @@
+"use client";
+
 import { useState, type MouseEvent } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { FaInstagram, FaWhatsapp } from "react-icons/fa6";
 import { SiBuymeacoffee } from "react-icons/si";
 import {
@@ -16,11 +18,8 @@ import {
 } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
 import { SocialIcon } from "@/components/SocialIcon";
+import { useResume } from "@/context/ResumeContext";
 import { profile } from "@/data/portfolio";
-
-interface HireMePageProps {
-  onOpenResume: () => void;
-}
 
 const ENGAGEMENT_OPTIONS = ["Full-time", "Internship", "Freelance"] as const;
 
@@ -31,7 +30,8 @@ const FOCUS_AREAS = [
   "AI / LLM integrations (Python, FastAPI, Groq API)",
 ] as const;
 
-export default function HireMePage({ onOpenResume }: HireMePageProps) {
+export default function HireMeClient() {
+  const { openResume } = useResume();
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -58,7 +58,7 @@ export default function HireMePage({ onOpenResume }: HireMePageProps) {
         {/* Back Home Link */}
         <div>
           <Link
-            to="/"
+            href="/"
             className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -255,7 +255,10 @@ export default function HireMePage({ onOpenResume }: HireMePageProps) {
                 href={`mailto:${profile.email}`}
                 className="inline-flex items-center gap-2 min-w-0 hover:underline"
               >
-                <SocialIcon kind="email" className="w-3.5 h-3.5 text-slate-500 dark:text-zinc-400 shrink-0" />
+                <SocialIcon
+                  kind="email"
+                  className="w-3.5 h-3.5 text-slate-500 dark:text-zinc-400 shrink-0"
+                />
                 <span className="font-mono truncate">{profile.email}</span>
               </a>
               <button
@@ -290,7 +293,7 @@ export default function HireMePage({ onOpenResume }: HireMePageProps) {
           <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pb-6 border-b border-slate-200/80 dark:border-white/10">
             <button
               type="button"
-              onClick={onOpenResume}
+              onClick={openResume}
               className="inline-flex items-center justify-center gap-2 h-10 sm:h-9 px-4 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-[#060608] text-xs font-semibold hover:bg-slate-800 dark:hover:bg-zinc-200 transition-colors"
             >
               <FileText className="w-3.5 h-3.5" aria-hidden="true" />
@@ -301,7 +304,10 @@ export default function HireMePage({ onOpenResume }: HireMePageProps) {
               href={`mailto:${profile.email}`}
               className="inline-flex items-center justify-center gap-2 h-10 sm:h-9 px-4 rounded-lg bg-white/85 dark:bg-zinc-900/85 border border-slate-300 dark:border-white/15 text-xs font-medium text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
             >
-              <SocialIcon kind="email" className="w-3.5 h-3.5 text-amber-600 dark:text-amber-300" />
+              <SocialIcon
+                kind="email"
+                className="w-3.5 h-3.5 text-amber-600 dark:text-amber-300"
+              />
               <span>Send Email</span>
             </a>
 
@@ -310,7 +316,10 @@ export default function HireMePage({ onOpenResume }: HireMePageProps) {
               onClick={handleScrollToForm}
               className="inline-flex items-center justify-center gap-2 h-10 sm:h-9 px-4 rounded-lg bg-white/85 dark:bg-zinc-900/85 border border-slate-300 dark:border-white/15 text-xs font-medium text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
             >
-              <MessageSquare className="w-3.5 h-3.5 text-sky-500 dark:text-sky-200" aria-hidden="true" />
+              <MessageSquare
+                className="w-3.5 h-3.5 text-sky-500 dark:text-sky-200"
+                aria-hidden="true"
+              />
               <span>Send a Message</span>
             </a>
 

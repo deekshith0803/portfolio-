@@ -1,3 +1,5 @@
+"use client";
+
 import {
   useEffect,
   useRef,
@@ -6,6 +8,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
+
 import { profile } from "@/data/portfolio";
 
 type TerminalCommand =

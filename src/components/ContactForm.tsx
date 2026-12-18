@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, type FormEvent } from "react";
 import { CheckCircle2, Phone, Send } from "lucide-react";
 import { profile } from "@/data/portfolio";

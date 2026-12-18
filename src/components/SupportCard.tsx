@@ -8,7 +8,7 @@ interface SupportCardProps {
 export default function SupportCard({ embedded = false }: SupportCardProps) {
   const card = (
     <div className="rounded-xl bg-white/75 dark:bg-zinc-950/65 backdrop-blur-md border border-slate-200/80 dark:border-white/10 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm dark:shadow-none">
-      <p className="text-xs sm:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed">
+      <p className="font-handwriting text-base sm:text-lg text-slate-700 dark:text-zinc-300 leading-relaxed">
         Enjoying my projects or technical notes? You can support my work with a
         coffee.
       </p>

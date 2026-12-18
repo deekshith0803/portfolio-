@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { ArrowUpRight, Check, Copy, Mail, Snowflake } from "lucide-react";
 import { FaInstagram, FaLinkedin, FaWhatsapp } from "react-icons/fa6";
@@ -30,6 +32,9 @@ export default function Contact() {
                 aria-hidden="true"
               />
               <span>Get in Touch</span>
+              <span className="font-handwriting text-sm text-zinc-400 dark:text-zinc-500 ml-1">
+                say hi!
+              </span>
             </div>
 
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">

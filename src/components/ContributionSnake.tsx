@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { useTheme } from "@/context/ThemeContext";
 
@@ -33,6 +35,7 @@ export default function ContributionSnake() {
 
           {!failed ? (
             <div className="overflow-hidden rounded-lg border border-slate-200/80 dark:border-white/10 bg-slate-100/60 dark:bg-black/30 p-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 key={theme}
                 src={src}

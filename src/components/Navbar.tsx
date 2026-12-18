@@ -1,5 +1,8 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import {
   BookOpen,
   Briefcase,
@@ -13,22 +16,20 @@ import {
   Sun,
   User,
 } from "lucide-react";
+import { useResume } from "@/context/ResumeContext";
 import { useTheme } from "@/context/ThemeContext";
 
-interface NavbarProps {
-  onOpenResume: () => void;
-}
-
-export default function Navbar({ onOpenResume }: NavbarProps) {
+export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
-  const location = useLocation();
-  const navigate = useNavigate();
+  const { openResume } = useResume();
+  const pathname = usePathname();
+  const router = useRouter();
   const [moreOpen, setMoreOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("home");
   const moreRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (location.pathname !== "/") return undefined;
+    if (pathname !== "/") return undefined;
 
     const sectionIds = ["home", "projects", "experience"];
     const onScroll = () => {
@@ -47,7 +48,7 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
-  }, [location.pathname]);
+  }, [pathname]);
 
   useEffect(() => {
     if (!moreOpen) return undefined;
@@ -71,7 +72,7 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
     setMoreOpen(false);
     setActiveSection(sectionId);
 
-    if (location.pathname === "/") {
+    if (pathname === "/") {
       const el = document.getElementById(sectionId);
       if (el) {
         el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -81,13 +82,13 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
       return;
     }
 
-    navigate("/", { state: { scrollTo: sectionId } });
+    router.push(sectionId === "home" ? "/" : `/#${sectionId}`);
   };
 
-  const isHomeRoute = location.pathname === "/";
-  const isAboutRoute = location.pathname === "/about";
+  const isHomeRoute = pathname === "/";
+  const isAboutRoute = pathname === "/about";
   const isMoreRoute =
-    location.pathname === "/hire-me" || location.pathname.startsWith("/blog");
+    pathname === "/hire-me" || pathname.startsWith("/blog");
 
   const pillClass = (active: boolean) =>
     `flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-full text-xs font-medium transition-all duration-200 ${
@@ -100,7 +101,7 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
     <>
       {/* Minimal Top-Left Brand Wordmark */}
       <Link
-        to="/"
+        href="/"
         onClick={() => navigateToHomeSection("home")}
         className="fixed top-4 sm:top-5 left-4 sm:left-6 z-40 inline-flex items-center gap-2 px-3 py-1.5 rounded-full backdrop-blur-md bg-white/80 dark:bg-white/[0.06] border border-slate-200/90 dark:border-white/15 text-sm font-semibold tracking-tight text-slate-900 dark:text-white hover:bg-white dark:hover:bg-white/10 transition-colors shadow-[0_4px_20px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.35)]"
       >
@@ -152,7 +153,7 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
           </button>
 
           <Link
-            to="/about"
+            href="/about"
             onClick={() => setMoreOpen(false)}
             aria-label="About"
             title="About"
@@ -216,7 +217,7 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
                   role="menuitem"
                   onClick={() => {
                     setMoreOpen(false);
-                    onOpenResume();
+                    openResume();
                   }}
                   className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
                 >
@@ -225,7 +226,7 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
                 </button>
 
                 <Link
-                  to="/blog"
+                  href="/blog"
                   role="menuitem"
                   onClick={() => setMoreOpen(false)}
                   className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
@@ -235,7 +236,7 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
                 </Link>
 
                 <Link
-                  to="/hire-me"
+                  href="/hire-me"
                   role="menuitem"
                   onClick={() => setMoreOpen(false)}
                   className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"

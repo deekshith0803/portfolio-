@@ -1,5 +1,3 @@
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
 import Contact from "@/components/Contact";
 import ContributionGraph from "@/components/ContributionGraph";
 import ContributionSnake from "@/components/ContributionSnake";
@@ -12,31 +10,10 @@ import SupportCard from "@/components/SupportCard";
 import TechMarquee from "@/components/TechMarquee";
 import TechStack from "@/components/TechStack";
 
-interface HomePageProps {
-  onOpenResume: () => void;
-}
-
-export default function HomePage({ onOpenResume }: HomePageProps) {
-  const location = useLocation();
-
-  useEffect(() => {
-    const state = location.state as { scrollTo?: string } | null;
-    if (!state?.scrollTo) return;
-
-    const targetId = state.scrollTo;
-    const timer = window.setTimeout(() => {
-      const el = document.getElementById(targetId);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }, 60);
-
-    return () => window.clearTimeout(timer);
-  }, [location.state]);
-
+export default function HomePage() {
   return (
     <>
-      <Hero onOpenResume={onOpenResume} />
+      <Hero />
       <TechStack />
       <ContributionGraph />
       <Projects />

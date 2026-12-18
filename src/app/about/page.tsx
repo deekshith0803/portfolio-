@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+import type { Metadata } from "next";
+import Link from "next/link";
 import {
   ArrowRight,
   Briefcase,
@@ -10,8 +11,17 @@ import {
   Snowflake,
   Terminal,
 } from "lucide-react";
-import { coreConcepts, profile } from "@/data/portfolio";
 import SupportCard from "@/components/SupportCard";
+import { coreConcepts, profile } from "@/data/portfolio";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Learn about Deekshith M — MERN Stack & TypeScript developer from Kannur, Kerala, India, Futura Labs intern, and BCA graduate.",
+  alternates: {
+    canonical: "/about",
+  },
+};
 
 interface SkillGroup {
   title: string;
@@ -97,11 +107,16 @@ export default function AboutPage() {
 
           <div className="space-y-4 text-sm sm:text-[15px] text-slate-700 dark:text-zinc-300 leading-relaxed">
             <p>
-              I&apos;m <strong className="text-slate-900 dark:text-white">{profile.name}</strong>, a MERN
-              Stack and TypeScript developer based in{" "}
-              <strong className="text-slate-900 dark:text-white">{profile.location}</strong>. Having
-              completed my BCA coursework in Kerala, I enjoy turning product
-              ideas into responsive, deployed web applications.
+              I&apos;m{" "}
+              <strong className="text-slate-900 dark:text-white">
+                {profile.name}
+              </strong>
+              , a MERN Stack and TypeScript developer based in{" "}
+              <strong className="text-slate-900 dark:text-white">
+                {profile.location}
+              </strong>
+              . Having completed my BCA coursework in Kerala, I enjoy turning
+              product ideas into responsive, deployed web applications.
             </p>
             <p>
               My core formal internship was as a{" "}
@@ -117,11 +132,13 @@ export default function AboutPage() {
           <div className="mt-6 pt-5 border-t border-slate-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
             <div className="inline-flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-zinc-400">
               <MapPin className="w-3.5 h-3.5 text-sky-500 dark:text-sky-200" />
-              <span>Kannur, Kerala, India · Open to Remote &amp; On-site roles</span>
+              <span>
+                Kannur, Kerala, India · Open to Remote &amp; On-site roles
+              </span>
             </div>
 
             <Link
-              to="/hire-me"
+              href="/hire-me"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-[#060608] text-xs font-semibold hover:bg-slate-800 dark:hover:bg-zinc-200 transition-colors"
             >
               <span>Hire Me</span>

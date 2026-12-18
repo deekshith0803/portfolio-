@@ -1,4 +1,6 @@
-import { Link } from "react-router-dom";
+"use client";
+
+import Link from "next/link";
 import { Home } from "lucide-react";
 import { FaInstagram } from "react-icons/fa6";
 import { SiBuymeacoffee } from "react-icons/si";
@@ -87,7 +89,7 @@ export default function Footer() {
           {/* Right: Icon-only Links (Home, LinkedIn, GitHub, Email) */}
           <div className="flex items-center gap-2">
             <Link
-              to="/"
+              href="/"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
               aria-label="Home"
               title="Home"

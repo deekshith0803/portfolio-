@@ -1,34 +1,48 @@
-import { Link, useParams } from "react-router-dom";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 import { ArrowLeft, Clock, Snowflake } from "lucide-react";
 import { blogPosts } from "@/data/blogPosts";
 
-export default function BlogPostPage() {
-  const { slug } = useParams<{ slug: string }>();
+export function generateStaticParams() {
+  return blogPosts.map((post) => ({
+    slug: post.slug,
+  }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
   const post = blogPosts.find((item) => item.slug === slug);
 
   if (!post) {
-    return (
-      <div className="bg-transparent pt-24 sm:pt-28 pb-12">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <section className="rounded-2xl bg-white/75 dark:bg-zinc-950/65 backdrop-blur-md border border-slate-200/80 dark:border-white/10 p-8 text-center shadow-sm dark:shadow-none">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">
-              Note Not Found
-            </h1>
-            <p className="text-sm text-slate-600 dark:text-zinc-400 mb-6">
-              The note you&apos;re looking for doesn&apos;t exist or may have
-              been moved.
-            </p>
-            <Link
-              to="/blog"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-[#060608] text-xs font-semibold hover:bg-slate-800 dark:hover:bg-zinc-200 transition-colors"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Back to Blog &amp; Notes</span>
-            </Link>
-          </section>
-        </div>
-      </div>
-    );
+    return {
+      title: "Note Not Found",
+    };
+  }
+
+  return {
+    title: post.title,
+    description: post.summary,
+    alternates: {
+      canonical: `/blog/${post.slug}`,
+    },
+  };
+}
+
+export default async function BlogPostPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const post = blogPosts.find((item) => item.slug === slug);
+
+  if (!post) {
+    notFound();
   }
 
   return (
@@ -37,7 +51,7 @@ export default function BlogPostPage() {
         {/* Navigation Links */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
-            to="/blog"
+            href="/blog"
             className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -45,7 +59,7 @@ export default function BlogPostPage() {
           </Link>
 
           <Link
-            to="/"
+            href="/"
             className="text-xs font-mono text-slate-500 dark:text-zinc-500 hover:text-slate-900 dark:hover:text-white transition-colors"
           >
             Home

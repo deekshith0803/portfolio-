@@ -1,6 +1,8 @@
+import Image from "next/image";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { SocialIcon } from "@/components/SocialIcon";
 import { projects } from "@/data/portfolio";
+import { getTechIcon } from "@/utils/techIcons";
 
 export default function Projects() {
   return (
@@ -8,8 +10,8 @@ export default function Projects() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between gap-4 mb-5">
           <div>
-            <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-500 dark:text-zinc-400">
-              Selected Work
+            <p className="font-handwriting text-base tracking-wide text-slate-500 dark:text-zinc-400">
+              things I&apos;ve built
             </p>
             <h2 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white mt-0.5">
               Featured Projects
@@ -29,12 +31,13 @@ export default function Projects() {
             >
               <div className="flex flex-col md:flex-row gap-5 items-center">
                 {/* Left Thumbnail */}
-                <div className="md:w-72 w-full aspect-video overflow-hidden rounded-lg border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-zinc-900 shrink-0">
-                  <img
+                <div className="relative md:w-72 w-full aspect-video overflow-hidden rounded-lg border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-zinc-900 shrink-0">
+                  <Image
                     src={project.image}
                     alt={project.imageAlt}
-                    loading="lazy"
-                    className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 288px"
+                    className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
 
@@ -55,9 +58,10 @@ export default function Projects() {
                     {project.tags.map((tag) => (
                       <li
                         key={tag}
-                        className="px-2 py-0.5 rounded-md text-[11px] font-mono text-slate-700 dark:text-zinc-300 bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08]"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono text-slate-700 dark:text-zinc-300 bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08]"
                       >
-                        {tag}
+                        {getTechIcon(tag)}
+                        <span>{tag}</span>
                       </li>
                     ))}
                   </ul>

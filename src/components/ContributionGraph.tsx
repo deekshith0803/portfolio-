@@ -1,3 +1,5 @@
+"use client";
+
 import { ArrowUpRight } from "lucide-react";
 import { GitHubCalendar } from "react-github-calendar";
 import { useTheme } from "@/context/ThemeContext";

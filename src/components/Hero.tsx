@@ -1,4 +1,7 @@
+"use client";
+
 import { useEffect, useState, type MouseEvent } from "react";
+import Image from "next/image";
 import { SiBuymeacoffee } from "react-icons/si";
 import {
   Clock,
@@ -9,11 +12,8 @@ import {
   TreePine,
 } from "lucide-react";
 import { SocialIcon } from "@/components/SocialIcon";
+import { useResume } from "@/context/ResumeContext";
 import { profile, socialLinks } from "@/data/portfolio";
-
-interface HeroProps {
-  onOpenResume: () => void;
-}
 
 function SantaHatAccent() {
   return (
@@ -37,6 +37,40 @@ function SantaHatAccent() {
   );
 }
 
+function UnmaskCallout() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none select-none absolute -bottom-2 -left-14 sm:-left-16 z-10 flex flex-col items-start text-zinc-400 dark:text-zinc-500"
+    >
+      {/* Curved arrow sweeping up and right toward bottom-left edge of DP */}
+      <svg
+        viewBox="0 0 48 34"
+        fill="none"
+        className="w-10 h-7 ml-6 -mb-1 text-current"
+      >
+        <path
+          d="M6 29C10 16 21 9 39 7"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeDasharray="2 2.5"
+        />
+        <path
+          d="M34 3.5L40.5 7L35 12"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+      <span className="font-handwriting text-lg sm:text-xl leading-none lowercase -rotate-6">
+        unmask me
+      </span>
+    </div>
+  );
+}
+
 function formatKolkataTime(): string {
   return new Intl.DateTimeFormat("en-IN", {
     timeZone: "Asia/Kolkata",
@@ -46,9 +80,12 @@ function formatKolkataTime(): string {
   }).format(new Date());
 }
 
-export default function Hero({ onOpenResume }: HeroProps) {
+export default function Hero() {
+  const { openResume } = useResume();
   const [istTime, setIstTime] = useState<string>("");
   const [avatarError, setAvatarError] = useState<boolean>(false);
+  const [maskError, setMaskError] = useState<boolean>(false);
+  const [isUnmasked, setIsUnmasked] = useState(false);
 
   useEffect(() => {
     const syncTime = () => setIstTime(formatKolkataTime());
@@ -81,9 +118,14 @@ export default function Hero({ onOpenResume }: HeroProps) {
                 <span>{profile.role}</span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-3">
-                {profile.name}
-              </h1>
+              <div className="flex flex-wrap items-baseline gap-2.5 mb-3">
+                <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+                  {profile.name}
+                </h1>
+                <span className="font-handwriting text-base sm:text-lg text-zinc-400 dark:text-zinc-500">
+                  — building for the web
+                </span>
+              </div>
 
               <p className="text-sm sm:text-[15px] text-slate-700 dark:text-zinc-300 leading-relaxed mb-6">
                 {profile.summary}
@@ -93,7 +135,7 @@ export default function Hero({ onOpenResume }: HeroProps) {
               <div className="flex flex-wrap items-center gap-3 mb-6">
                 <button
                   type="button"
-                  onClick={onOpenResume}
+                  onClick={openResume}
                   className="inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-[#060608] text-xs font-semibold hover:bg-slate-800 dark:hover:bg-zinc-200 transition-colors"
                 >
                   <FileText className="w-3.5 h-3.5" aria-hidden="true" />
@@ -161,26 +203,67 @@ export default function Hero({ onOpenResume }: HeroProps) {
               </div>
             </div>
 
-            {/* Right Side: Glowing Frosted Circular Avatar + Live IST Pill */}
+            {/* Right Side: One-Time Spider-Man DP Reveal + Live IST Pill */}
             <div className="md:col-span-5 flex flex-col items-center justify-center gap-4">
-              <div className="relative p-2 rounded-full bg-white/70 dark:bg-white/[0.04] backdrop-blur-md border border-slate-200 dark:border-white/20 shadow-[0_12px_36px_-10px_rgba(15,23,42,0.18)] dark:shadow-[0_0_44px_-10px_rgba(186,230,253,0.32)]">
-                <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-white/15 flex items-center justify-center">
-                  {!avatarError ? (
-                    <img
-                      src={profile.avatarUrl}
-                      alt={`${profile.name} — Full-Stack Developer profile photo`}
-                      className="w-full h-full object-cover"
-                      onError={() => setAvatarError(true)}
-                    />
-                  ) : (
-                    <span className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-                      {profile.initials}
-                    </span>
-                  )}
-                </div>
+              <div className="relative">
+                {!isUnmasked && <UnmaskCallout />}
+
+                <button
+                  type="button"
+                  onClick={() => !isUnmasked && setIsUnmasked(true)}
+                  aria-label={
+                    isUnmasked
+                      ? `${profile.name} profile photo`
+                      : "Unmask Spider-Man avatar to reveal Deekshith M"
+                  }
+                  className={`relative p-2 rounded-full bg-white/70 dark:bg-white/[0.04] backdrop-blur-md border border-slate-200 dark:border-white/20 shadow-[0_12px_36px_-10px_rgba(15,23,42,0.18)] dark:shadow-[0_0_44px_-10px_rgba(186,230,253,0.32)] transition-transform duration-300 ${
+                    isUnmasked
+                      ? "cursor-default"
+                      : "cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
+                  }`}
+                >
+                  <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-white/15 flex items-center justify-center">
+                    {/* Revealed Real Profile Photo */}
+                    {!avatarError ? (
+                      <Image
+                        src={profile.avatarUrl}
+                        alt={`${profile.name} — Full-Stack Developer profile photo`}
+                        fill
+                        sizes="(max-width: 640px) 144px, 176px"
+                        className={`object-cover transition-all duration-700 ease-out ${
+                          isUnmasked
+                            ? "opacity-100 scale-100"
+                            : "opacity-0 scale-95"
+                        }`}
+                        onError={() => setAvatarError(true)}
+                      />
+                    ) : (
+                      <span className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+                        {profile.initials}
+                      </span>
+                    )}
+
+                    {/* Initial Spider-Man Halftone Mask Layer */}
+                    {!maskError && (
+                      <Image
+                        src="/spiderman.jpeg"
+                        alt="Stylized Spider-Man halftone illustration — click to unmask"
+                        fill
+                        preload
+                        sizes="(max-width: 640px) 144px, 176px"
+                        className={`object-cover transition-all duration-700 ease-out ${
+                          isUnmasked
+                            ? "opacity-0 scale-110 pointer-events-none"
+                            : "opacity-100 scale-100"
+                        }`}
+                        onError={() => setMaskError(true)}
+                      />
+                    )}
+                  </div>
+                </button>
               </div>
 
-              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100/90 dark:bg-white/[0.05] border border-slate-200 dark:border-white/15 text-xs font-mono text-slate-700 dark:text-zinc-300">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100/90 dark:bg-white/[0.05] border border-slate-200 dark:border-white/15 text-xs font-mono text-slate-700 dark:text-zinc-300 mt-1">
                 <Clock
                   className="w-3.5 h-3.5 text-sky-500 dark:text-sky-200"
                   aria-hidden="true"

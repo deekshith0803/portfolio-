@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect } from "react";
 import { Printer, X } from "lucide-react";
 import {

@@ -1,3 +1,5 @@
+"use client";
+
 import type { IconType } from "react-icons";
 import { FaGlobe } from "react-icons/fa6";
 import {
