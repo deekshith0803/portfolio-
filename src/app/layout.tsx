@@ -37,16 +37,20 @@ const patrickHand = Patrick_Hand({
 });
 
 const SITE_URL = "https://deekshith.site";
+const HOME_TITLE =
+  "Deekshith M — Full Stack Developer & AI Engineer in Kerala, India";
+const HOME_DESCRIPTION =
+  "Full Stack Developer building MERN Stack, TypeScript, AWS/Docker, and self-taught AI integrations from Kerala, India. Open to remote & on-site roles worldwide.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Deekshith M — Full-Stack & MERN Stack Developer",
+    default: HOME_TITLE,
     template: "%s | Deekshith M",
   },
-  description:
-    "Portfolio of Deekshith M — Full-Stack Developer (MERN Stack & TypeScript) from Kannur, Kerala, India. Explore LearnHub, Task Manager App, CineTrack, and experience.",
-  authors: [{ name: "Deekshith M" }],
+  description: HOME_DESCRIPTION,
+  authors: [{ name: "Deekshith M", url: SITE_URL }],
+  creator: "Deekshith M",
   alternates: {
     canonical: "/",
   },
@@ -59,24 +63,16 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    url: `${SITE_URL}/`,
+    locale: "en_US",
+    url: SITE_URL,
     siteName: "Deekshith M",
-    title: "Deekshith M — Full-Stack & MERN Stack Developer",
-    description:
-      "Full-Stack Developer specializing in React.js, TypeScript, Node.js, Express.js, and MongoDB. Explore featured projects, experience, and ways to connect.",
-    images: [
-      {
-        url: "/avatar.jpg",
-        alt: "Deekshith M — Full-Stack & MERN Stack Developer",
-      },
-    ],
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Deekshith M — Full-Stack & MERN Stack Developer",
-    description:
-      "Full-Stack Developer specializing in React.js, TypeScript, Node.js, Express.js, and MongoDB.",
-    images: ["/avatar.jpg"],
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
   },
 };
 
@@ -90,21 +86,22 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Deekshith M",
-  url: `${SITE_URL}/`,
+  url: SITE_URL,
   image: `${SITE_URL}/avatar.jpg`,
-  jobTitle: "Full-Stack & MERN Stack Developer",
-  description:
-    "BCA completed (2026) MERN Stack and TypeScript developer from Kannur, Kerala, India, building responsive React.js web applications and RESTful Node.js/Express/MongoDB backends.",
+  jobTitle: "Full Stack Developer",
+  description: HOME_DESCRIPTION,
   email: "mailto:deekshithm321@gmail.com",
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Kannur",
     addressRegion: "Kerala",
     addressCountry: "IN",
   },
+  alumniOf: "Pilathara Cooperative Arts and Science College",
   sameAs: [
     "https://github.com/deekshith0803",
     "https://www.linkedin.com/in/deekshith-m-378bb9302/",
+    "https://www.instagram.com/dee_kshith_._/",
+    "https://buymeacoffee.com/deekshith0803",
   ],
   knowsAbout: [
     "JavaScript",
@@ -116,6 +113,10 @@ const personJsonLd = {
     "Express.js",
     "MongoDB",
     "PostgreSQL",
+    "Docker",
+    "AWS EC2",
+    "Python",
+    "FastAPI",
     "Tailwind CSS",
     "REST APIs",
   ],

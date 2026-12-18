@@ -3,12 +3,24 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Clock, Snowflake } from "lucide-react";
 import { blogPosts } from "@/data/blogPosts";
 
+const BLOG_DESCRIPTION =
+  "Technical notes and guides by Deekshith M on full-stack web development, cloud deployments with Docker & AWS EC2, PostgreSQL, and AI integrations.";
+
 export const metadata: Metadata = {
   title: "Blog & Notes",
-  description:
-    "Short technical notes by Deekshith M on full-stack development, Docker, AWS EC2 deployments, PostgreSQL, and Node.js.",
+  description: BLOG_DESCRIPTION,
   alternates: {
     canonical: "/blog",
+  },
+  openGraph: {
+    url: "/blog",
+    title: "Blog & Notes | Deekshith M",
+    description: BLOG_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blog & Notes | Deekshith M",
+    description: BLOG_DESCRIPTION,
   },
 };
 

@@ -30,6 +30,17 @@ export async function generateMetadata({
     alternates: {
       canonical: `/blog/${post.slug}`,
     },
+    openGraph: {
+      type: "article",
+      url: `/blog/${post.slug}`,
+      title: `${post.title} | Deekshith M`,
+      description: post.summary,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${post.title} | Deekshith M`,
+      description: post.summary,
+    },
   };
 }
 

@@ -14,12 +14,24 @@ import {
 import SupportCard from "@/components/SupportCard";
 import { coreConcepts, profile } from "@/data/portfolio";
 
+const ABOUT_DESCRIPTION =
+  "BCA graduate from Kerala, India and former Futura Labs MERN Stack intern sharing my self-learning journey building real-world apps like LearnHub, Task Manager App, and CineTrack.";
+
 export const metadata: Metadata = {
   title: "About",
-  description:
-    "Learn about Deekshith M — MERN Stack & TypeScript developer from Kannur, Kerala, India, Futura Labs intern, and BCA graduate.",
+  description: ABOUT_DESCRIPTION,
   alternates: {
     canonical: "/about",
+  },
+  openGraph: {
+    url: "/about",
+    title: "About | Deekshith M",
+    description: ABOUT_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About | Deekshith M",
+    description: ABOUT_DESCRIPTION,
   },
 };
 
