@@ -63,29 +63,48 @@ export const socialLinks: readonly SocialLink[] = [
 ];
 
 export const techStack: readonly TechSkill[] = [
+  // Languages
   { name: "JavaScript", category: "Languages" },
   { name: "TypeScript", category: "Languages" },
   { name: "Python", category: "Languages" },
   { name: "HTML5", category: "Languages" },
   { name: "CSS3", category: "Languages" },
+  // Frontend
   { name: "React.js", category: "Frontend" },
   { name: "Next.js", category: "Frontend" },
-  { name: "Redux Toolkit", category: "Frontend" },
   { name: "Formik", category: "Frontend" },
   { name: "Tailwind CSS", category: "Frontend" },
   { name: "Bootstrap", category: "Frontend" },
-  { name: "Node.js", category: "Backend" },
-  { name: "Express.js", category: "Backend" },
-  { name: "REST APIs", category: "Backend" },
+  // Backend & Realtime
+  { name: "Node.js", category: "Backend & Realtime" },
+  { name: "Express.js", category: "Backend & Realtime" },
+  { name: "REST APIs", category: "Backend & Realtime" },
+  { name: "Socket.IO", category: "Backend & Realtime" },
+  { name: "Webhooks", category: "Backend & Realtime" },
+  // Database
   { name: "MongoDB", category: "Database" },
   { name: "PostgreSQL", category: "Database" },
-  { name: "Git", category: "Tools" },
-  { name: "GitHub", category: "Tools" },
-  { name: "VS Code", category: "Tools" },
-  { name: "Postman", category: "Tools" },
-  { name: "npm", category: "Tools" },
-  { name: "Vite", category: "Tools" },
-  { name: "Chrome DevTools", category: "Tools" },
+  // Auth & State
+  { name: "JWT", category: "Auth & State" },
+  { name: "Clerk", category: "Auth & State" },
+  { name: "Redux Toolkit", category: "Auth & State" },
+  { name: "Zustand", category: "Auth & State" },
+  // Cloud, Media & DevOps
+  { name: "Docker", category: "Cloud, Media & DevOps" },
+  { name: "AWS EC2", category: "Cloud, Media & DevOps" },
+  { name: "Linux", category: "Cloud, Media & DevOps" },
+  { name: "Vercel", category: "Cloud, Media & DevOps" },
+  { name: "ImageKit", category: "Cloud, Media & DevOps" },
+  // AI & Tools
+  { name: "Git", category: "AI & Tools" },
+  { name: "GitHub", category: "AI & Tools" },
+  { name: "VS Code", category: "AI & Tools" },
+  { name: "Postman", category: "AI & Tools" },
+  { name: "npm", category: "AI & Tools" },
+  { name: "Vite", category: "AI & Tools" },
+  { name: "Chrome DevTools", category: "AI & Tools" },
+  { name: "Antigravity", category: "AI & Tools" },
+  { name: "ChatGPT", category: "AI & Tools" },
 ];
 
 export const coreConcepts: readonly string[] = [
@@ -98,6 +117,38 @@ export const coreConcepts: readonly string[] = [
 ];
 
 export const projects: readonly Project[] = [
+  {
+    id: "my-chat-app",
+    title: "iMessage — Real-Time Chat App",
+    description:
+      "A sleek, modern real-time messaging app with direct conversations, typing indicators, room management, username search, cookie-based JWT auth, and a dark/light mode UI.",
+    image: "/projects/chat-app.png",
+    imageAlt:
+      "iMessage Real-Time Chat App dark mode interface showcase with direct conversations and live messaging",
+    tags: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Redux Toolkit",
+      "Node.js",
+      "Express",
+      "Socket.IO",
+      "PostgreSQL",
+      "JWT",
+    ],
+    links: [
+      {
+        label: "GitHub",
+        href: "https://github.com/deekshith0803/my-chat-app",
+        kind: "github",
+      },
+      {
+        label: "Live Demo",
+        href: "https://my-chat-app-crsk.onrender.com/",
+        kind: "live",
+      },
+    ],
+  },
   {
     id: "learnhub",
     title: "LearnHub (E-Learning LMS)",

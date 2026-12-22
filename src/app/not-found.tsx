@@ -27,7 +27,10 @@ export default function NotFound() {
             href="/"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-[#060608] text-xs font-semibold hover:bg-slate-800 dark:hover:bg-zinc-200 transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            <ArrowLeft
+              className="w-3.5 h-3.5 text-sky-300 dark:text-sky-600"
+              aria-hidden="true"
+            />
             <span>Back to Home</span>
           </Link>
         </section>

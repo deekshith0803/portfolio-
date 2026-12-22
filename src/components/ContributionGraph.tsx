@@ -2,6 +2,7 @@
 
 import { ArrowUpRight } from "lucide-react";
 import { GitHubCalendar } from "react-github-calendar";
+import { SocialIcon } from "@/components/SocialIcon";
 import { useTheme } from "@/context/ThemeContext";
 import { profile } from "@/data/portfolio";
 
@@ -31,8 +32,12 @@ export default function ContributionGraph() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs font-mono text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/25 transition-colors"
             >
+              <SocialIcon kind="github" className="w-3.5 h-3.5" />
               <span>@deekshith0803</span>
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <ArrowUpRight
+                className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"
+                aria-hidden="true"
+              />
             </a>
           </div>
 

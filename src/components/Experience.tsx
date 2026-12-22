@@ -22,9 +22,9 @@ export default function Experience() {
             >
               <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center shrink-0">
                     <Briefcase
-                      className="w-4 h-4 text-slate-700 dark:text-zinc-200"
+                      className="w-4 h-4 text-emerald-600 dark:text-emerald-400"
                       aria-hidden="true"
                     />
                   </div>

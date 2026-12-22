@@ -82,40 +82,46 @@ function buildOutput(rawCommand: string): ReactNode {
       return (
         <ul className="space-y-1 text-slate-700 dark:text-zinc-300 leading-relaxed">
           <li>
-            <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+            <span className="text-amber-600 dark:text-amber-400 font-semibold">
               Languages:
             </span>{" "}
             JavaScript, TypeScript, Python
           </li>
           <li>
-            <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+            <span className="text-sky-600 dark:text-sky-400 font-semibold">
               Frontend:
             </span>{" "}
-            React, Next.js, Redux Toolkit, Tailwind CSS
+            React.js, Next.js, Tailwind CSS, Formik, Bootstrap
           </li>
           <li>
             <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
-              Backend:
+              Backend &amp; Realtime:
             </span>{" "}
-            Node.js, Express, FastAPI, REST APIs
+            Node.js, Express.js, FastAPI, REST APIs, Socket.IO, Webhooks
           </li>
           <li>
-            <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+            <span className="text-teal-600 dark:text-teal-400 font-semibold">
               Databases:
             </span>{" "}
             MongoDB, Mongoose, PostgreSQL
           </li>
           <li>
-            <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
-              Cloud &amp; DevOps:
+            <span className="text-violet-600 dark:text-violet-400 font-semibold">
+              Auth &amp; State:
             </span>{" "}
-            Docker, AWS EC2, Linux, Git, GitHub, Vercel
+            JWT, Clerk, Redux Toolkit, Zustand
           </li>
           <li>
-            <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+            <span className="text-blue-600 dark:text-blue-400 font-semibold">
+              Cloud, Media &amp; DevOps:
+            </span>{" "}
+            Docker, AWS EC2, Linux, Vercel, ImageKit, Git, GitHub
+          </li>
+          <li>
+            <span className="text-pink-600 dark:text-pink-400 font-semibold">
               AI &amp; Tools:
             </span>{" "}
-            Groq API, OpenAI API, Hugging Face, Postman, Cursor AI
+            Antigravity, ChatGPT, Groq API, OpenAI API, Hugging Face, Postman, Cursor AI
           </li>
         </ul>
       );
@@ -123,6 +129,30 @@ function buildOutput(rawCommand: string): ReactNode {
     case "projects":
       return (
         <ul className="space-y-2 text-slate-700 dark:text-zinc-300">
+          <li>
+            <span className="font-semibold text-slate-900 dark:text-white">
+              iMessage — Real-Time Chat App
+            </span>{" "}
+            —{" "}
+            <a
+              href="https://github.com/deekshith0803/my-chat-app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-600 dark:text-sky-300 underline underline-offset-2 hover:opacity-80"
+            >
+              GitHub Repo
+            </a>
+            {" · "}
+            <a
+              href="https://my-chat-app-crsk.onrender.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-600 dark:text-sky-300 underline underline-offset-2 hover:opacity-80"
+            >
+              Live Demo
+            </a>
+          </li>
+
           <li>
             <span className="font-semibold text-slate-900 dark:text-white">
               LearnHub (E-Learning LMS)

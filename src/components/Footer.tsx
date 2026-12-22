@@ -2,8 +2,6 @@
 
 import Link from "next/link";
 import { Home } from "lucide-react";
-import { FaInstagram } from "react-icons/fa6";
-import { SiBuymeacoffee } from "react-icons/si";
 import { SocialIcon } from "@/components/SocialIcon";
 import { profile, socialLinks } from "@/data/portfolio";
 
@@ -95,7 +93,10 @@ export default function Footer() {
               title="Home"
               className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white/75 dark:bg-zinc-950/65 backdrop-blur-md border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/25 hover:bg-white dark:hover:bg-white/[0.08] transition-colors"
             >
-              <Home className="w-4 h-4" aria-hidden="true" />
+              <Home
+                className="w-4 h-4 text-sky-600 dark:text-sky-400"
+                aria-hidden="true"
+              />
             </Link>
 
             {socialLinks.map((link) => {
@@ -108,7 +109,7 @@ export default function Footer() {
                   rel={isMail ? undefined : "noopener noreferrer"}
                   aria-label={link.ariaLabel}
                   title={link.name}
-                  className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white/75 dark:bg-zinc-950/65 backdrop-blur-md border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/25 hover:bg-white dark:hover:bg-white/[0.08] transition-colors"
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white/75 dark:bg-zinc-950/65 backdrop-blur-md border border-slate-200/80 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/25 hover:bg-white dark:hover:bg-white/[0.08] transition-colors"
                 >
                   <SocialIcon kind={link.id} className="w-4 h-4" />
                 </a>
@@ -121,9 +122,9 @@ export default function Footer() {
               rel="noopener noreferrer"
               aria-label="Visit Deekshith M on Instagram"
               title={`Instagram (${profile.instagramHandle})`}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white/75 dark:bg-zinc-950/65 backdrop-blur-md border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/25 hover:bg-white dark:hover:bg-white/[0.08] transition-colors"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white/75 dark:bg-zinc-950/65 backdrop-blur-md border border-slate-200/80 dark:border-white/10 hover:border-[#E4405F]/50 hover:bg-white dark:hover:bg-white/[0.08] transition-colors"
             >
-              <FaInstagram className="w-4 h-4" aria-hidden="true" />
+              <SocialIcon kind="instagram" className="w-4 h-4" />
             </a>
 
             <a
@@ -132,9 +133,9 @@ export default function Footer() {
               rel="noopener noreferrer"
               aria-label="Buy Me a Coffee"
               title="Buy Me a Coffee"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white/75 dark:bg-zinc-950/65 backdrop-blur-md border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-zinc-300 hover:text-amber-600 dark:hover:text-amber-300 hover:border-amber-500/40 dark:hover:border-amber-400/40 hover:bg-white dark:hover:bg-white/[0.08] transition-colors"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white/75 dark:bg-zinc-950/65 backdrop-blur-md border border-slate-200/80 dark:border-white/10 hover:border-amber-400/60 dark:hover:border-[#FFDD00]/50 hover:bg-white dark:hover:bg-white/[0.08] transition-colors"
             >
-              <SiBuymeacoffee className="w-4 h-4" aria-hidden="true" />
+              <SocialIcon kind="buymeacoffee" className="w-4 h-4" />
             </a>
           </div>
         </div>

@@ -65,7 +65,10 @@ export default async function BlogPostPage({
             href="/blog"
             className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            <ArrowLeft
+              className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400"
+              aria-hidden="true"
+            />
             <span>Back to Blog &amp; Notes</span>
           </Link>
 
@@ -90,7 +93,10 @@ export default async function BlogPostPage({
               </span>
               <span>·</span>
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                <Clock
+                  className="w-3.5 h-3.5 text-sky-500 dark:text-sky-300"
+                  aria-hidden="true"
+                />
                 <span>
                   {post.date} · {post.readTime}
                 </span>

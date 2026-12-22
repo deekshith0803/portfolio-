@@ -1,10 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Check, Copy, Mail, Snowflake } from "lucide-react";
-import { FaInstagram, FaLinkedin, FaWhatsapp } from "react-icons/fa6";
-import { SiBuymeacoffee } from "react-icons/si";
+import { ArrowUpRight, Check, Copy, Snowflake } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
+import { SocialIcon } from "@/components/SocialIcon";
 import { profile } from "@/data/portfolio";
 
 export default function Contact() {
@@ -60,14 +59,11 @@ export default function Contact() {
                 href={profile.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-3 rounded-xl bg-slate-100/75 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 p-3.5 hover:border-slate-300 dark:hover:border-white/25 hover:bg-white dark:hover:bg-white/[0.07] transition-colors"
+                className="group flex items-center justify-between gap-3 rounded-xl bg-slate-100/75 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 p-3.5 hover:border-[#25D366]/50 hover:bg-white dark:hover:bg-white/[0.07] transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center shrink-0">
-                    <FaWhatsapp
-                      className="w-4 h-4 text-emerald-600 dark:text-emerald-400"
-                      aria-hidden="true"
-                    />
+                  <span className="w-9 h-9 rounded-lg bg-[#25D366]/10 border border-[#25D366]/25 flex items-center justify-center shrink-0">
+                    <SocialIcon kind="whatsapp" className="w-4 h-4" />
                   </span>
                   <div className="min-w-0">
                     <p className="text-xs font-semibold text-slate-900 dark:text-white">
@@ -79,7 +75,7 @@ export default function Contact() {
                   </div>
                 </div>
                 <ArrowUpRight
-                  className="w-4 h-4 text-slate-400 dark:text-zinc-500 group-hover:text-slate-900 dark:group-hover:text-white shrink-0 transition-colors"
+                  className="w-4 h-4 text-[#25D366]/70 group-hover:text-[#25D366] shrink-0 transition-colors"
                   aria-hidden="true"
                 />
               </a>
@@ -89,14 +85,11 @@ export default function Contact() {
                 href={profile.linkedinProfile}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-3 rounded-xl bg-slate-100/75 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 p-3.5 hover:border-slate-300 dark:hover:border-white/25 hover:bg-white dark:hover:bg-white/[0.07] transition-colors"
+                className="group flex items-center justify-between gap-3 rounded-xl bg-slate-100/75 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 p-3.5 hover:border-[#0A66C2]/50 hover:bg-white dark:hover:bg-white/[0.07] transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="w-9 h-9 rounded-lg bg-sky-500/10 border border-sky-500/25 flex items-center justify-center shrink-0">
-                    <FaLinkedin
-                      className="w-4 h-4 text-[#0A66C2] dark:text-sky-400"
-                      aria-hidden="true"
-                    />
+                  <span className="w-9 h-9 rounded-lg bg-[#0A66C2]/10 border border-[#0A66C2]/25 flex items-center justify-center shrink-0">
+                    <SocialIcon kind="linkedin" className="w-4 h-4" />
                   </span>
                   <div className="min-w-0">
                     <p className="text-xs font-semibold text-slate-900 dark:text-white">
@@ -108,7 +101,7 @@ export default function Contact() {
                   </div>
                 </div>
                 <ArrowUpRight
-                  className="w-4 h-4 text-slate-400 dark:text-zinc-500 group-hover:text-slate-900 dark:group-hover:text-white shrink-0 transition-colors"
+                  className="w-4 h-4 text-[#0A66C2]/70 group-hover:text-[#0A66C2] shrink-0 transition-colors"
                   aria-hidden="true"
                 />
               </a>
@@ -118,14 +111,11 @@ export default function Contact() {
                 href={profile.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-3 rounded-xl bg-slate-100/75 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 p-3.5 hover:border-slate-300 dark:hover:border-white/25 hover:bg-white dark:hover:bg-white/[0.07] transition-colors"
+                className="group flex items-center justify-between gap-3 rounded-xl bg-slate-100/75 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 p-3.5 hover:border-[#E4405F]/50 hover:bg-white dark:hover:bg-white/[0.07] transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="w-9 h-9 rounded-lg bg-pink-500/10 border border-pink-500/25 flex items-center justify-center shrink-0">
-                    <FaInstagram
-                      className="w-4 h-4 text-pink-600 dark:text-pink-400"
-                      aria-hidden="true"
-                    />
+                  <span className="w-9 h-9 rounded-lg bg-[#E4405F]/10 border border-[#E4405F]/25 flex items-center justify-center shrink-0">
+                    <SocialIcon kind="instagram" className="w-4 h-4" />
                   </span>
                   <div className="min-w-0">
                     <p className="text-xs font-semibold text-slate-900 dark:text-white">
@@ -137,7 +127,7 @@ export default function Contact() {
                   </div>
                 </div>
                 <ArrowUpRight
-                  className="w-4 h-4 text-slate-400 dark:text-zinc-500 group-hover:text-slate-900 dark:group-hover:text-white shrink-0 transition-colors"
+                  className="w-4 h-4 text-[#E4405F]/70 group-hover:text-[#E4405F] shrink-0 transition-colors"
                   aria-hidden="true"
                 />
               </a>
@@ -148,11 +138,8 @@ export default function Contact() {
                   href={`mailto:${profile.email}`}
                   className="flex items-center gap-3 min-w-0 group flex-1"
                 >
-                  <span className="w-9 h-9 rounded-lg bg-amber-500/10 border border-amber-500/25 flex items-center justify-center shrink-0">
-                    <Mail
-                      className="w-4 h-4 text-amber-600 dark:text-amber-300"
-                      aria-hidden="true"
-                    />
+                  <span className="w-9 h-9 rounded-lg bg-[#EA4335]/10 border border-[#EA4335]/25 flex items-center justify-center shrink-0">
+                    <SocialIcon kind="email" className="w-4 h-4" />
                   </span>
                   <div className="min-w-0">
                     <p className="text-xs font-semibold text-slate-900 dark:text-white group-hover:underline">
@@ -184,7 +171,10 @@ export default function Contact() {
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3 h-3" aria-hidden="true" />
+                      <Copy
+                        className="w-3 h-3 text-sky-600 dark:text-sky-400"
+                        aria-hidden="true"
+                      />
                       <span>Copy</span>
                     </>
                   )}
@@ -197,14 +187,11 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Buy Me a Coffee"
-                className="group flex items-center justify-between gap-3 rounded-xl bg-slate-100/75 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 p-3.5 hover:border-amber-500/45 dark:hover:border-amber-400/45 hover:bg-white dark:hover:bg-white/[0.07] transition-colors"
+                className="group flex items-center justify-between gap-3 rounded-xl bg-slate-100/75 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 p-3.5 hover:border-[#FFDD00]/70 hover:bg-white dark:hover:bg-white/[0.07] transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="w-9 h-9 rounded-lg bg-amber-500/10 border border-amber-500/25 flex items-center justify-center shrink-0">
-                    <SiBuymeacoffee
-                      className="w-4 h-4 text-amber-600 dark:text-amber-300"
-                      aria-hidden="true"
-                    />
+                  <span className="w-9 h-9 rounded-lg bg-[#FFDD00]/20 dark:bg-[#FFDD00]/10 border border-amber-400/45 dark:border-[#FFDD00]/30 flex items-center justify-center shrink-0">
+                    <SocialIcon kind="buymeacoffee" className="w-4 h-4" />
                   </span>
                   <div className="min-w-0">
                     <p className="text-xs font-semibold text-slate-900 dark:text-white">
@@ -216,7 +203,7 @@ export default function Contact() {
                   </div>
                 </div>
                 <ArrowUpRight
-                  className="w-4 h-4 text-slate-400 dark:text-zinc-500 group-hover:text-amber-600 dark:group-hover:text-amber-300 shrink-0 transition-colors"
+                  className="w-4 h-4 text-amber-500/80 dark:text-[#FFDD00]/80 group-hover:text-amber-600 dark:group-hover:text-[#FFDD00] shrink-0 transition-colors"
                   aria-hidden="true"
                 />
               </a>

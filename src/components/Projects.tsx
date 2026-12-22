@@ -31,13 +31,13 @@ export default function Projects() {
             >
               <div className="flex flex-col md:flex-row gap-5 items-center">
                 {/* Left Thumbnail */}
-                <div className="relative md:w-72 w-full aspect-video overflow-hidden rounded-lg border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-zinc-900 shrink-0">
+                <div className="relative md:w-80 w-full aspect-video overflow-hidden rounded-t-lg md:rounded-lg border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-zinc-900 shrink-0">
                   <Image
-                    src={project.image}
+                    src={`${project.image}?v=2`}
                     alt={project.imageAlt}
                     fill
-                    sizes="(max-width: 768px) 100vw, 288px"
-                    className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                    sizes="(max-width: 768px) 100vw, 320px"
+                    className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
                   />
                 </div>
 
@@ -84,14 +84,14 @@ export default function Projects() {
                           <SocialIcon kind="github" className="w-3.5 h-3.5" />
                         ) : (
                           <ExternalLink
-                            className="w-3.5 h-3.5"
+                            className="w-3.5 h-3.5 text-sky-300 dark:text-sky-600"
                             aria-hidden="true"
                           />
                         )}
                         <span>{link.label}</span>
                         {link.kind === "github" && (
                           <ArrowUpRight
-                            className="w-3 h-3 text-slate-400 dark:text-zinc-400"
+                            className="w-3 h-3 text-sky-600 dark:text-sky-400"
                             aria-hidden="true"
                           />
                         )}

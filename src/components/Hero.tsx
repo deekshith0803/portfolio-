@@ -2,7 +2,6 @@
 
 import { useEffect, useState, type MouseEvent } from "react";
 import Image from "next/image";
-import { SiBuymeacoffee } from "react-icons/si";
 import {
   Clock,
   FileText,
@@ -138,7 +137,10 @@ export default function Hero() {
                   onClick={openResume}
                   className="inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-[#060608] text-xs font-semibold hover:bg-slate-800 dark:hover:bg-zinc-200 transition-colors"
                 >
-                  <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+                  <FileText
+                    className="w-3.5 h-3.5 text-sky-300 dark:text-sky-600"
+                    aria-hidden="true"
+                  />
                   <span>Resume</span>
                 </button>
 
@@ -185,17 +187,14 @@ export default function Hero() {
                     title="Buy Me a Coffee"
                     className="group inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white hover:border-amber-500/45 dark:hover:border-amber-400/45 hover:bg-amber-50/70 dark:hover:bg-amber-500/10 transition-colors"
                   >
-                    <SiBuymeacoffee
-                      aria-hidden="true"
-                      className="w-3.5 h-3.5 text-amber-600 dark:text-amber-300"
-                    />
+                    <SocialIcon kind="buymeacoffee" className="w-3.5 h-3.5" />
                     <span>Buy Me a Coffee</span>
                   </a>
                 </div>
 
                 <span className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-zinc-400">
                   <MapPin
-                    className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500"
+                    className="w-3.5 h-3.5 text-rose-500 dark:text-rose-400"
                     aria-hidden="true"
                   />
                   <span>{profile.location}</span>

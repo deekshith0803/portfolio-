@@ -59,7 +59,10 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
               onClick={() => window.print()}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-[#060608] text-xs font-semibold hover:bg-slate-800 dark:hover:bg-zinc-200 transition-colors"
             >
-              <Printer className="w-3.5 h-3.5" aria-hidden="true" />
+              <Printer
+                className="w-3.5 h-3.5 text-sky-300 dark:text-sky-600"
+                aria-hidden="true"
+              />
               <span>Print / PDF</span>
             </button>
             <button
@@ -68,7 +71,10 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
               aria-label="Close resume modal"
               className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white"
             >
-              <X className="w-4 h-4" />
+              <X
+                className="w-4 h-4 text-rose-500 dark:text-rose-400"
+                aria-hidden="true"
+              />
             </button>
           </div>
         </div>

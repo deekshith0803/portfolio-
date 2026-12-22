@@ -1,4 +1,4 @@
-import { SiBuymeacoffee } from "react-icons/si";
+import { SocialIcon } from "@/components/SocialIcon";
 import { profile } from "@/data/portfolio";
 
 interface SupportCardProps {
@@ -18,12 +18,9 @@ export default function SupportCard({ embedded = false }: SupportCardProps) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Buy Me a Coffee"
-        className="group self-start sm:self-center shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100/85 dark:bg-white/[0.05] border border-slate-200 dark:border-white/15 text-xs font-medium text-slate-800 dark:text-zinc-200 hover:border-amber-500/50 dark:hover:border-amber-400/50 hover:bg-amber-50/70 dark:hover:bg-amber-500/10 hover:text-slate-900 dark:hover:text-white transition-colors"
+        className="group self-start sm:self-center shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100/85 dark:bg-white/[0.05] border border-slate-200 dark:border-white/15 text-xs font-medium text-slate-800 dark:text-zinc-200 hover:border-amber-400/60 dark:hover:border-[#FFDD00]/50 hover:bg-[#FFDD00]/15 dark:hover:bg-[#FFDD00]/10 hover:text-slate-900 dark:hover:text-white transition-colors"
       >
-        <SiBuymeacoffee
-          aria-hidden="true"
-          className="w-3.5 h-3.5 text-amber-600 dark:text-amber-300 group-hover:text-amber-500 dark:group-hover:text-yellow-300 transition-colors"
-        />
+        <SocialIcon kind="buymeacoffee" className="w-4 h-4" />
         <span>Buy me a coffee</span>
       </a>
     </div>

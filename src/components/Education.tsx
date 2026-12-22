@@ -22,9 +22,9 @@ export default function Education() {
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-center shrink-0">
                     <GraduationCap
-                      className="w-4 h-4 text-slate-700 dark:text-zinc-200"
+                      className="w-4 h-4 text-indigo-600 dark:text-indigo-400"
                       aria-hidden="true"
                     />
                   </div>

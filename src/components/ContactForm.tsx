@@ -152,14 +152,17 @@ export default function ContactForm({ showPhone = true }: ContactFormProps) {
           type="submit"
           className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-100/75 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 px-4 py-3 text-xs font-semibold text-slate-900 dark:text-white hover:border-slate-300 dark:hover:border-white/25 hover:bg-white dark:hover:bg-white/[0.07] transition-colors"
         >
-          <Send className="w-3.5 h-3.5" aria-hidden="true" />
+          <Send
+            className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400"
+            aria-hidden="true"
+          />
           <span>Send Message</span>
         </button>
 
         {showPhone && (
           <div className="inline-flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-zinc-400">
             <Phone
-              className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500"
+              className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"
               aria-hidden="true"
             />
             <a

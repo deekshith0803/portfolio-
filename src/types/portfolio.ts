@@ -36,9 +36,11 @@ export interface SocialLink {
 export type TechCategory =
   | "Languages"
   | "Frontend"
-  | "Backend"
+  | "Backend & Realtime"
   | "Database"
-  | "Tools";
+  | "Auth & State"
+  | "Cloud, Media & DevOps"
+  | "AI & Tools";
 
 export interface TechSkill {
   readonly name: string;

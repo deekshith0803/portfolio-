@@ -1,69 +1,7 @@
-"use client";
-
-import type { IconType } from "react-icons";
-import { FaGlobe } from "react-icons/fa6";
-import {
-  SiBootstrap,
-  SiCss,
-  SiExpress,
-  SiFormik,
-  SiGit,
-  SiGithub,
-  SiGooglechrome,
-  SiHtml5,
-  SiJavascript,
-  SiMongodb,
-  SiNextdotjs,
-  SiNodedotjs,
-  SiNpm,
-  SiPostgresql,
-  SiPostman,
-  SiPython,
-  SiReact,
-  SiRedux,
-  SiTailwindcss,
-  SiTypescript,
-  SiVite,
-} from "react-icons/si";
-import { VscVscode } from "react-icons/vsc";
-import { useTheme } from "@/context/ThemeContext";
 import { coreConcepts, techStack } from "@/data/portfolio";
-
-interface BrandIconConfig {
-  icon: IconType;
-  darkColor: string;
-  lightColor?: string;
-}
-
-const BRAND_ICON_MAP: Record<string, BrandIconConfig> = {
-  JavaScript: { icon: SiJavascript, darkColor: "#F7DF1E", lightColor: "#CA8A04" },
-  TypeScript: { icon: SiTypescript, darkColor: "#3178C6" },
-  Python: { icon: SiPython, darkColor: "#3776AB" },
-  HTML5: { icon: SiHtml5, darkColor: "#E34F26" },
-  CSS3: { icon: SiCss, darkColor: "#1572B6" },
-  "React.js": { icon: SiReact, darkColor: "#61DAFB", lightColor: "#0284C7" },
-  "Next.js": { icon: SiNextdotjs, darkColor: "#FFFFFF", lightColor: "#0F172A" },
-  "Redux Toolkit": { icon: SiRedux, darkColor: "#764ABC" },
-  Formik: { icon: SiFormik, darkColor: "#60A5FA", lightColor: "#1D4ED8" },
-  "Tailwind CSS": { icon: SiTailwindcss, darkColor: "#06B6D4" },
-  Bootstrap: { icon: SiBootstrap, darkColor: "#7952B3" },
-  "Node.js": { icon: SiNodedotjs, darkColor: "#339933" },
-  "Express.js": { icon: SiExpress, darkColor: "#E4E4E7", lightColor: "#1E293B" },
-  "REST APIs": { icon: FaGlobe, darkColor: "#38BDF8", lightColor: "#0284C7" },
-  MongoDB: { icon: SiMongodb, darkColor: "#47A248" },
-  PostgreSQL: { icon: SiPostgresql, darkColor: "#4169E1" },
-  Git: { icon: SiGit, darkColor: "#F05032" },
-  GitHub: { icon: SiGithub, darkColor: "#FFFFFF", lightColor: "#0F172A" },
-  "VS Code": { icon: VscVscode, darkColor: "#007ACC" },
-  Postman: { icon: SiPostman, darkColor: "#FF6C37" },
-  npm: { icon: SiNpm, darkColor: "#CB3837" },
-  Vite: { icon: SiVite, darkColor: "#646CFF" },
-  "Chrome DevTools": { icon: SiGooglechrome, darkColor: "#4285F4" },
-};
+import { getTechIcon } from "@/utils/techIcons";
 
 export default function TechStack() {
-  const { theme } = useTheme();
-
   return (
     <section id="skills" className="bg-transparent py-6 scroll-mt-24">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
@@ -86,33 +24,17 @@ export default function TechStack() {
             aria-label="Technical skills"
             className="flex flex-wrap gap-2.5"
           >
-            {techStack.map((skill) => {
-              const config = BRAND_ICON_MAP[skill.name];
-              const Icon = config?.icon;
-              const iconColor =
-                theme === "light" && config?.lightColor
-                  ? config.lightColor
-                  : config?.darkColor;
-
-              return (
-                <li key={skill.name}>
-                  <span
-                    title={skill.category}
-                    className="inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-800 dark:text-zinc-200 bg-slate-100/85 dark:bg-zinc-950/75 border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/25 hover:bg-white dark:hover:bg-white/[0.06] transition-all duration-200 hover:-translate-y-0.5"
-                  >
-                    {Icon && (
-                      <Icon
-                        aria-hidden="true"
-                        size={15}
-                        style={{ color: iconColor }}
-                        className="shrink-0"
-                      />
-                    )}
-                    <span>{skill.name}</span>
-                  </span>
-                </li>
-              );
-            })}
+            {techStack.map((skill) => (
+              <li key={skill.name}>
+                <span
+                  title={skill.category}
+                  className="inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-800 dark:text-zinc-200 bg-slate-100/85 dark:bg-zinc-950/75 border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/25 hover:bg-white dark:hover:bg-white/[0.06] transition-all duration-200 hover:-translate-y-0.5"
+                >
+                  {getTechIcon(skill.name, "w-[15px] h-[15px]")}
+                  <span>{skill.name}</span>
+                </span>
+              </li>
+            ))}
           </ul>
 
           <div className="mt-4 pt-4 border-t border-slate-200/80 dark:border-white/10 flex flex-wrap items-center gap-2">

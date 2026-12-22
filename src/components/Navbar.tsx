@@ -131,7 +131,7 @@ export default function Navbar() {
         {theme === "dark" ? (
           <Sun className="w-4 h-4 text-amber-300" aria-hidden="true" />
         ) : (
-          <Moon className="w-4 h-4 text-slate-700" aria-hidden="true" />
+          <Moon className="w-4 h-4 text-indigo-500" aria-hidden="true" />
         )}
       </button>
 
@@ -148,7 +148,14 @@ export default function Navbar() {
             title="Home"
             className={pillClass(isHomeRoute && activeSection === "home")}
           >
-            <Home className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <Home
+              className={`w-4 h-4 shrink-0 ${
+                isHomeRoute && activeSection === "home"
+                  ? "text-sky-300 dark:text-sky-300"
+                  : "text-sky-600 dark:text-sky-400"
+              }`}
+              aria-hidden="true"
+            />
             <span className="hidden lg:inline whitespace-nowrap">Home</span>
           </button>
 
@@ -159,7 +166,14 @@ export default function Navbar() {
             title="About"
             className={pillClass(isAboutRoute)}
           >
-            <User className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <User
+              className={`w-4 h-4 shrink-0 ${
+                isAboutRoute
+                  ? "text-violet-300 dark:text-violet-300"
+                  : "text-violet-600 dark:text-violet-400"
+              }`}
+              aria-hidden="true"
+            />
             <span className="hidden lg:inline whitespace-nowrap">About</span>
           </Link>
 
@@ -170,7 +184,14 @@ export default function Navbar() {
             title="Projects"
             className={pillClass(isHomeRoute && activeSection === "projects")}
           >
-            <FolderKanban className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <FolderKanban
+              className={`w-4 h-4 shrink-0 ${
+                isHomeRoute && activeSection === "projects"
+                  ? "text-amber-300 dark:text-amber-300"
+                  : "text-amber-600 dark:text-amber-400"
+              }`}
+              aria-hidden="true"
+            />
             <span className="hidden lg:inline whitespace-nowrap">Projects</span>
           </button>
 
@@ -181,7 +202,14 @@ export default function Navbar() {
             title="Experience"
             className={pillClass(isHomeRoute && activeSection === "experience")}
           >
-            <Briefcase className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <Briefcase
+              className={`w-4 h-4 shrink-0 ${
+                isHomeRoute && activeSection === "experience"
+                  ? "text-emerald-300 dark:text-emerald-300"
+                  : "text-emerald-600 dark:text-emerald-400"
+              }`}
+              aria-hidden="true"
+            />
             <span className="hidden lg:inline whitespace-nowrap">
               Experience
             </span>

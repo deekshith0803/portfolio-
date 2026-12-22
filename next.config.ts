@@ -22,6 +22,17 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  images: {
+    localPatterns: [
+      {
+        pathname: "/projects/**",
+      },
+      {
+        pathname: "/*",
+        search: "",
+      },
+    ],
+  },
   async headers() {
     return [
       {

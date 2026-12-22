@@ -2,8 +2,6 @@
 
 import { useState, type MouseEvent } from "react";
 import Link from "next/link";
-import { FaInstagram, FaWhatsapp } from "react-icons/fa6";
-import { SiBuymeacoffee } from "react-icons/si";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -61,7 +59,10 @@ export default function HireMeClient() {
             href="/"
             className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            <ArrowLeft
+              className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400"
+              aria-hidden="true"
+            />
             <span>Back home</span>
           </Link>
         </div>
@@ -104,7 +105,10 @@ export default function HireMeClient() {
             {/* Start */}
             <div className="rounded-xl bg-slate-100/70 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08] p-4">
               <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-1.5">
-                <Calendar className="w-3.5 h-3.5 text-sky-500 dark:text-sky-200" />
+                <Calendar
+                  className="w-3.5 h-3.5 text-indigo-500 dark:text-indigo-400"
+                  aria-hidden="true"
+                />
                 <span>Start</span>
               </div>
               <p className="text-sm font-medium text-slate-900 dark:text-white">
@@ -115,7 +119,10 @@ export default function HireMeClient() {
             {/* Location & Time Zone */}
             <div className="rounded-xl bg-slate-100/70 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08] p-4">
               <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-1.5">
-                <MapPin className="w-3.5 h-3.5 text-sky-500 dark:text-sky-200" />
+                <MapPin
+                  className="w-3.5 h-3.5 text-rose-500 dark:text-rose-400"
+                  aria-hidden="true"
+                />
                 <span>Location &amp; Time zone</span>
               </div>
               <p className="text-sm font-medium text-slate-900 dark:text-white">
@@ -147,7 +154,10 @@ export default function HireMeClient() {
           {/* Focus */}
           <div>
             <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-2.5">
-              <Layers className="w-3.5 h-3.5 text-sky-500 dark:text-sky-200" />
+              <Layers
+                className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400"
+                aria-hidden="true"
+              />
               <span>Focus</span>
             </div>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -185,7 +195,10 @@ export default function HireMeClient() {
                 <SocialIcon kind="linkedin" className="w-3.5 h-3.5" />
                 <span>LinkedIn</span>
               </span>
-              <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+              <ArrowUpRight
+                className="w-3 h-3 text-[#0A66C2]/75"
+                aria-hidden="true"
+              />
             </a>
 
             <a
@@ -198,7 +211,10 @@ export default function HireMeClient() {
                 <SocialIcon kind="github" className="w-3.5 h-3.5" />
                 <span>GitHub</span>
               </span>
-              <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+              <ArrowUpRight
+                className="w-3 h-3 text-slate-500 dark:text-zinc-400"
+                aria-hidden="true"
+              />
             </a>
 
             <a
@@ -208,13 +224,13 @@ export default function HireMeClient() {
               className="inline-flex items-center justify-between sm:justify-start gap-2 px-4 py-2.5 sm:py-2 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs font-medium text-slate-800 dark:text-zinc-200 hover:bg-slate-200/70 dark:hover:bg-white/[0.09] transition-colors"
             >
               <span className="inline-flex items-center gap-2">
-                <FaWhatsapp
-                  className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"
-                  aria-hidden="true"
-                />
+                <SocialIcon kind="whatsapp" className="w-3.5 h-3.5" />
                 <span>WhatsApp ({profile.whatsappDisplay})</span>
               </span>
-              <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+              <ArrowUpRight
+                className="w-3 h-3 text-[#25D366]/80"
+                aria-hidden="true"
+              />
             </a>
 
             <a
@@ -224,13 +240,13 @@ export default function HireMeClient() {
               className="inline-flex items-center justify-between sm:justify-start gap-2 px-4 py-2.5 sm:py-2 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs font-medium text-slate-800 dark:text-zinc-200 hover:bg-slate-200/70 dark:hover:bg-white/[0.09] transition-colors"
             >
               <span className="inline-flex items-center gap-2">
-                <FaInstagram
-                  className="w-3.5 h-3.5 text-pink-600 dark:text-pink-400"
-                  aria-hidden="true"
-                />
+                <SocialIcon kind="instagram" className="w-3.5 h-3.5" />
                 <span>Instagram ({profile.instagramHandle})</span>
               </span>
-              <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+              <ArrowUpRight
+                className="w-3 h-3 text-[#E4405F]/80"
+                aria-hidden="true"
+              />
             </a>
 
             <a
@@ -238,16 +254,16 @@ export default function HireMeClient() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Buy Me a Coffee"
-              className="inline-flex items-center justify-between sm:justify-start gap-2 px-4 py-2.5 sm:py-2 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs font-medium text-slate-800 dark:text-zinc-200 hover:border-amber-500/45 dark:hover:border-amber-400/45 hover:bg-amber-50/70 dark:hover:bg-amber-500/10 transition-colors"
+              className="inline-flex items-center justify-between sm:justify-start gap-2 px-4 py-2.5 sm:py-2 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs font-medium text-slate-800 dark:text-zinc-200 hover:border-amber-400/60 dark:hover:border-[#FFDD00]/50 hover:bg-[#FFDD00]/15 dark:hover:bg-[#FFDD00]/10 transition-colors"
             >
               <span className="inline-flex items-center gap-2">
-                <SiBuymeacoffee
-                  className="w-3.5 h-3.5 text-amber-600 dark:text-amber-300"
-                  aria-hidden="true"
-                />
+                <SocialIcon kind="buymeacoffee" className="w-3.5 h-3.5" />
                 <span>Buy Me a Coffee</span>
               </span>
-              <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+              <ArrowUpRight
+                className="w-3 h-3 text-amber-500 dark:text-[#FFDD00]"
+                aria-hidden="true"
+              />
             </a>
 
             <div className="inline-flex items-center justify-between sm:justify-start gap-2 pl-3 pr-1.5 py-1.5 sm:py-1 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs text-slate-700 dark:text-zinc-200 min-w-0 max-w-full">
@@ -255,10 +271,7 @@ export default function HireMeClient() {
                 href={`mailto:${profile.email}`}
                 className="inline-flex items-center gap-2 min-w-0 hover:underline"
               >
-                <SocialIcon
-                  kind="email"
-                  className="w-3.5 h-3.5 text-slate-500 dark:text-zinc-400 shrink-0"
-                />
+                <SocialIcon kind="email" className="w-3.5 h-3.5 shrink-0" />
                 <span className="font-mono truncate">{profile.email}</span>
               </a>
               <button
@@ -281,7 +294,10 @@ export default function HireMeClient() {
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3 h-3" aria-hidden="true" />
+                    <Copy
+                      className="w-3 h-3 text-sky-600 dark:text-sky-400"
+                      aria-hidden="true"
+                    />
                     <span>Copy</span>
                   </>
                 )}
@@ -296,7 +312,10 @@ export default function HireMeClient() {
               onClick={openResume}
               className="inline-flex items-center justify-center gap-2 h-10 sm:h-9 px-4 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-[#060608] text-xs font-semibold hover:bg-slate-800 dark:hover:bg-zinc-200 transition-colors"
             >
-              <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+              <FileText
+                className="w-3.5 h-3.5 text-sky-300 dark:text-sky-600"
+                aria-hidden="true"
+              />
               <span>View Resume</span>
             </button>
 
@@ -304,10 +323,7 @@ export default function HireMeClient() {
               href={`mailto:${profile.email}`}
               className="inline-flex items-center justify-center gap-2 h-10 sm:h-9 px-4 rounded-lg bg-white/85 dark:bg-zinc-900/85 border border-slate-300 dark:border-white/15 text-xs font-medium text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
             >
-              <SocialIcon
-                kind="email"
-                className="w-3.5 h-3.5 text-amber-600 dark:text-amber-300"
-              />
+              <SocialIcon kind="email" className="w-3.5 h-3.5" />
               <span>Send Email</span>
             </a>
 
@@ -317,7 +333,7 @@ export default function HireMeClient() {
               className="inline-flex items-center justify-center gap-2 h-10 sm:h-9 px-4 rounded-lg bg-white/85 dark:bg-zinc-900/85 border border-slate-300 dark:border-white/15 text-xs font-medium text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
             >
               <MessageSquare
-                className="w-3.5 h-3.5 text-sky-500 dark:text-sky-200"
+                className="w-3.5 h-3.5 text-violet-500 dark:text-violet-400"
                 aria-hidden="true"
               />
               <span>Send a Message</span>
@@ -327,9 +343,9 @@ export default function HireMeClient() {
               href={profile.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 h-10 sm:h-9 px-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-xs font-medium text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition-colors"
+              className="inline-flex items-center justify-center gap-2 h-10 sm:h-9 px-4 rounded-lg bg-[#25D366]/10 border border-[#25D366]/35 text-xs font-medium text-emerald-700 dark:text-emerald-300 hover:bg-[#25D366]/20 transition-colors"
             >
-              <FaWhatsapp className="w-3.5 h-3.5" aria-hidden="true" />
+              <SocialIcon kind="whatsapp" className="w-3.5 h-3.5" />
               <span>Chat on WhatsApp</span>
             </a>
           </div>

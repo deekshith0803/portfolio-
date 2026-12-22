@@ -34,7 +34,10 @@ export default function BlogPage() {
             href="/"
             className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            <ArrowLeft
+              className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400"
+              aria-hidden="true"
+            />
             <span>Back home</span>
           </Link>
         </div>
@@ -81,7 +84,7 @@ export default function BlogPage() {
                   <span className="inline-flex items-center gap-1 text-slate-700 dark:text-zinc-300 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
                     <span>Read note</span>
                     <ArrowRight
-                      className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                      className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 transition-transform duration-200 group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
                   </span>
