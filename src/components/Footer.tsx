@@ -84,8 +84,8 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Right: Icon-only Links (Home, LinkedIn, GitHub, Email) */}
-          <div className="flex items-center gap-2">
+          {/* Right: Icon-only Links + Buy Me a Coffee */}
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2">
             <Link
               href="/"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
@@ -117,6 +117,17 @@ export default function Footer() {
             })}
 
             <a
+              href={profile.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Chat on WhatsApp (${profile.whatsappDisplay})`}
+              title="WhatsApp"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white/75 dark:bg-zinc-950/65 backdrop-blur-md border border-slate-200/80 dark:border-white/10 hover:border-[#25D366]/50 hover:bg-white dark:hover:bg-white/[0.08] transition-colors"
+            >
+              <SocialIcon kind="whatsapp" className="w-4 h-4" />
+            </a>
+
+            <a
               href={profile.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -133,9 +144,10 @@ export default function Footer() {
               rel="noopener noreferrer"
               aria-label="Buy Me a Coffee"
               title="Buy Me a Coffee"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white/75 dark:bg-zinc-950/65 backdrop-blur-md border border-slate-200/80 dark:border-white/10 hover:border-amber-400/60 dark:hover:border-[#FFDD00]/50 hover:bg-white dark:hover:bg-white/[0.08] transition-colors"
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg bg-white/75 dark:bg-zinc-950/65 backdrop-blur-md border border-slate-200/80 dark:border-white/10 text-xs font-medium text-slate-700 dark:text-zinc-200 hover:border-amber-400/60 dark:hover:border-[#FFDD00]/50 hover:bg-white dark:hover:bg-white/[0.08] transition-colors"
             >
               <SocialIcon kind="buymeacoffee" className="w-4 h-4" />
+              <span>Buy Me a Coffee</span>
             </a>
           </div>
         </div>

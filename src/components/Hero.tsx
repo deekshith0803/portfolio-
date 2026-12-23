@@ -10,9 +10,49 @@ import {
   Snowflake,
   TreePine,
 } from "lucide-react";
-import { SocialIcon } from "@/components/SocialIcon";
+import { SocialIcon, type SocialIconKind } from "@/components/SocialIcon";
 import { useResume } from "@/context/ResumeContext";
-import { profile, socialLinks } from "@/data/portfolio";
+import { profile } from "@/data/portfolio";
+
+interface HeroSocialButton {
+  readonly id: SocialIconKind;
+  readonly label: string;
+  readonly href: string;
+  readonly external?: boolean;
+}
+
+const HERO_SOCIAL_ICONS: readonly HeroSocialButton[] = [
+  {
+    id: "email",
+    label: "Email",
+    href: `mailto:${profile.email}`,
+    external: false,
+  },
+  {
+    id: "whatsapp",
+    label: "WhatsApp",
+    href: profile.whatsappUrl,
+    external: true,
+  },
+  {
+    id: "github",
+    label: "GitHub",
+    href: profile.githubProfile,
+    external: true,
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    href: profile.linkedinProfile,
+    external: true,
+  },
+  {
+    id: "instagram",
+    label: "Instagram",
+    href: profile.instagramUrl,
+    external: true,
+  },
+];
 
 function SantaHatAccent() {
   return (
@@ -70,11 +110,86 @@ function UnmaskCallout() {
   );
 }
 
+const ROTATING_ROLES = [
+  "Software Engineer",
+  "Full Stack Developer",
+  "AI Engineer",
+  "MERN Stack Developer",
+] as const;
+
+function RotatingRole() {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [charCount, setCharCount] = useState<number>(ROTATING_ROLES[0].length);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const reducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reducedMotion) {
+      const timer = window.setInterval(() => {
+        setRoleIndex((prev) => {
+          const next = (prev + 1) % ROTATING_ROLES.length;
+          const nextRole = ROTATING_ROLES[next] ?? ROTATING_ROLES[0];
+          setCharCount(nextRole.length);
+          return next;
+        });
+      }, 2600);
+      return () => window.clearInterval(timer);
+    }
+
+    const currentRole = ROTATING_ROLES[roleIndex] ?? ROTATING_ROLES[0];
+
+    if (!isDeleting && charCount === currentRole.length) {
+      const pauseTimer = window.setTimeout(() => setIsDeleting(true), 1700);
+      return () => window.clearTimeout(pauseTimer);
+    }
+
+    if (isDeleting && charCount === 0) {
+      const nextTimer = window.setTimeout(() => {
+        setIsDeleting(false);
+        setRoleIndex((prev) => (prev + 1) % ROTATING_ROLES.length);
+      }, 240);
+      return () => window.clearTimeout(nextTimer);
+    }
+
+    const stepDelay = isDeleting ? 32 : 55;
+    const stepTimer = window.setTimeout(() => {
+      setCharCount((prev) => prev + (isDeleting ? -1 : 1));
+    }, stepDelay);
+
+    return () => window.clearTimeout(stepTimer);
+  }, [charCount, isDeleting, roleIndex]);
+
+  const currentRole = ROTATING_ROLES[roleIndex] ?? ROTATING_ROLES[0];
+  const visibleText = currentRole.slice(0, charCount);
+
+  return (
+    <div
+      className="min-h-[1.75rem] flex items-center mb-3"
+      aria-label={currentRole}
+    >
+      <p className="inline-flex items-center text-[13px] sm:text-sm font-mono font-medium text-zinc-900 dark:text-white tracking-tight whitespace-nowrap">
+        <span className="text-slate-400 dark:text-zinc-500 mr-1.5" aria-hidden="true">
+          &gt;
+        </span>
+        <span>{visibleText}</span>
+        <span
+          aria-hidden="true"
+          className="inline-block w-[2px] h-4 ml-1 bg-zinc-900 dark:bg-white animate-pulse"
+        />
+      </p>
+    </div>
+  );
+}
+
 function formatKolkataTime(): string {
-  return new Intl.DateTimeFormat("en-IN", {
+  return new Intl.DateTimeFormat("en-US", {
     timeZone: "Asia/Kolkata",
-    hour: "2-digit",
+    hour: "numeric",
     minute: "2-digit",
+    second: "2-digit",
     hour12: true,
   }).format(new Date());
 }
@@ -89,7 +204,7 @@ export default function Hero() {
   useEffect(() => {
     const syncTime = () => setIstTime(formatKolkataTime());
     syncTime();
-    const timer = window.setInterval(syncTime, 30000);
+    const timer = window.setInterval(syncTime, 1000);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -109,7 +224,7 @@ export default function Hero() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             {/* Left Side: Name, Role Badge, Bio, Buttons, Social Links */}
             <div className="md:col-span-7 flex flex-col items-start text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100/90 dark:bg-white/[0.05] border border-slate-200 dark:border-white/15 text-xs font-mono text-slate-700 dark:text-zinc-300 mb-4">
+              <div className="inline-flex items-center gap-2 py-0.5 bg-transparent border-0 shadow-none text-xs font-mono text-zinc-900 dark:text-white mb-3">
                 <Snowflake
                   className="w-3.5 h-3.5 text-sky-500 dark:text-sky-200"
                   aria-hidden="true"
@@ -117,7 +232,7 @@ export default function Hero() {
                 <span>{profile.role}</span>
               </div>
 
-              <div className="flex flex-wrap items-baseline gap-2.5 mb-3">
+              <div className="flex flex-wrap items-baseline gap-2.5 mb-1.5">
                 <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
                   {profile.name}
                 </h1>
@@ -125,6 +240,8 @@ export default function Hero() {
                   — building for the web
                 </span>
               </div>
+
+              <RotatingRole />
 
               <p className="text-sm sm:text-[15px] text-slate-700 dark:text-zinc-300 leading-relaxed mb-6">
                 {profile.summary}
@@ -161,23 +278,19 @@ export default function Hero() {
               {/* Social Links + Location */}
               <div className="w-full pt-4 border-t border-slate-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2">
-                  {socialLinks.map((link) => {
-                    const isMail = link.href.startsWith("mailto:");
-                    return (
-                      <a
-                        key={link.id}
-                        href={link.href}
-                        target={isMail ? undefined : "_blank"}
-                        rel={isMail ? undefined : "noopener noreferrer"}
-                        aria-label={link.ariaLabel}
-                        title={link.name}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-white/[0.09] dark:hover:border-white/20 transition-colors"
-                      >
-                        <SocialIcon kind={link.id} className="w-3.5 h-3.5" />
-                        <span>{link.name}</span>
-                      </a>
-                    );
-                  })}
+                  {HERO_SOCIAL_ICONS.map((item) => (
+                    <a
+                      key={item.id}
+                      href={item.href}
+                      target={item.external ? "_blank" : undefined}
+                      rel={item.external ? "noopener noreferrer" : undefined}
+                      aria-label={item.label}
+                      title={item.label}
+                      className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:bg-slate-200/70 dark:hover:bg-white/[0.09] dark:hover:border-white/20 transition-colors"
+                    >
+                      <SocialIcon kind={item.id} className="w-4 h-4" />
+                    </a>
+                  ))}
 
                   <a
                     href={profile.buyMeACoffeeUrl}
@@ -185,9 +298,9 @@ export default function Hero() {
                     rel="noopener noreferrer"
                     aria-label="Buy Me a Coffee"
                     title="Buy Me a Coffee"
-                    className="group inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white hover:border-amber-500/45 dark:hover:border-amber-400/45 hover:bg-amber-50/70 dark:hover:bg-amber-500/10 transition-colors"
+                    className="group inline-flex items-center gap-1.5 h-9 px-3 rounded-lg bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs font-medium text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white hover:border-amber-500/45 dark:hover:border-amber-400/45 hover:bg-amber-50/70 dark:hover:bg-amber-500/10 transition-colors"
                   >
-                    <SocialIcon kind="buymeacoffee" className="w-3.5 h-3.5" />
+                    <SocialIcon kind="buymeacoffee" className="w-4 h-4" />
                     <span>Buy Me a Coffee</span>
                   </a>
                 </div>
@@ -262,7 +375,7 @@ export default function Hero() {
                 </button>
               </div>
 
-              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100/90 dark:bg-white/[0.05] border border-slate-200 dark:border-white/15 text-xs font-mono text-slate-700 dark:text-zinc-300 mt-1">
+              <div className="inline-flex items-center gap-1.5 py-0.5 bg-transparent border-0 shadow-none text-xs font-mono tabular-nums text-slate-600 dark:text-zinc-300 mt-1">
                 <Clock
                   className="w-3.5 h-3.5 text-sky-500 dark:text-sky-200"
                   aria-hidden="true"

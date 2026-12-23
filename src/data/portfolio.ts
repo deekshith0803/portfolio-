@@ -11,7 +11,7 @@ import type {
 export const profile: Profile = {
   name: "Deekshith M",
   initials: "DM",
-  role: "Full Stack Developer · MERN Stack",
+  role: "Full Stack Developer & AI Engineer",
   location: "Kannur, Kerala, India",
   phone: "+91 90375 25300",
   whatsappDisplay: "+91 90375 25300",

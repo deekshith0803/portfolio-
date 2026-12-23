@@ -59,20 +59,17 @@ export default function Contact() {
                 href={profile.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`WhatsApp: ${profile.whatsappDisplay}`}
+                title="WhatsApp"
                 className="group flex items-center justify-between gap-3 rounded-xl bg-slate-100/75 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 p-3.5 hover:border-[#25D366]/50 hover:bg-white dark:hover:bg-white/[0.07] transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <span className="w-9 h-9 rounded-lg bg-[#25D366]/10 border border-[#25D366]/25 flex items-center justify-center shrink-0">
                     <SocialIcon kind="whatsapp" className="w-4 h-4" />
                   </span>
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-slate-900 dark:text-white">
-                      WhatsApp
-                    </p>
-                    <p className="text-xs font-mono text-slate-500 dark:text-zinc-400 truncate">
-                      {profile.whatsappDisplay}
-                    </p>
-                  </div>
+                  <p className="text-xs font-mono text-slate-700 dark:text-zinc-200 truncate">
+                    {profile.whatsappDisplay}
+                  </p>
                 </div>
                 <ArrowUpRight
                   className="w-4 h-4 text-[#25D366]/70 group-hover:text-[#25D366] shrink-0 transition-colors"
@@ -85,20 +82,17 @@ export default function Contact() {
                 href={profile.linkedinProfile}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                title="LinkedIn"
                 className="group flex items-center justify-between gap-3 rounded-xl bg-slate-100/75 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 p-3.5 hover:border-[#0A66C2]/50 hover:bg-white dark:hover:bg-white/[0.07] transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <span className="w-9 h-9 rounded-lg bg-[#0A66C2]/10 border border-[#0A66C2]/25 flex items-center justify-center shrink-0">
                     <SocialIcon kind="linkedin" className="w-4 h-4" />
                   </span>
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-slate-900 dark:text-white">
-                      LinkedIn
-                    </p>
-                    <p className="text-xs font-mono text-slate-500 dark:text-zinc-400 truncate">
-                      in/deekshith-m-378bb9302
-                    </p>
-                  </div>
+                  <p className="text-xs font-mono text-slate-700 dark:text-zinc-200 truncate">
+                    in/deekshith-m-378bb9302
+                  </p>
                 </div>
                 <ArrowUpRight
                   className="w-4 h-4 text-[#0A66C2]/70 group-hover:text-[#0A66C2] shrink-0 transition-colors"
@@ -111,20 +105,17 @@ export default function Contact() {
                 href={profile.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`Instagram: ${profile.instagramHandle}`}
+                title="Instagram"
                 className="group flex items-center justify-between gap-3 rounded-xl bg-slate-100/75 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 p-3.5 hover:border-[#E4405F]/50 hover:bg-white dark:hover:bg-white/[0.07] transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <span className="w-9 h-9 rounded-lg bg-[#E4405F]/10 border border-[#E4405F]/25 flex items-center justify-center shrink-0">
                     <SocialIcon kind="instagram" className="w-4 h-4" />
                   </span>
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-slate-900 dark:text-white">
-                      Instagram
-                    </p>
-                    <p className="text-xs font-mono text-slate-500 dark:text-zinc-400 truncate">
-                      {profile.instagramHandle}
-                    </p>
-                  </div>
+                  <p className="text-xs font-mono text-slate-700 dark:text-zinc-200 truncate">
+                    {profile.instagramHandle}
+                  </p>
                 </div>
                 <ArrowUpRight
                   className="w-4 h-4 text-[#E4405F]/70 group-hover:text-[#E4405F] shrink-0 transition-colors"
@@ -136,19 +127,16 @@ export default function Contact() {
               <div className="flex items-center justify-between gap-3 rounded-xl bg-slate-100/75 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 p-3.5">
                 <a
                   href={`mailto:${profile.email}`}
+                  aria-label={`Email: ${profile.email}`}
+                  title="Email"
                   className="flex items-center gap-3 min-w-0 group flex-1"
                 >
                   <span className="w-9 h-9 rounded-lg bg-[#EA4335]/10 border border-[#EA4335]/25 flex items-center justify-center shrink-0">
                     <SocialIcon kind="email" className="w-4 h-4" />
                   </span>
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-slate-900 dark:text-white group-hover:underline">
-                      Email
-                    </p>
-                    <p className="text-xs font-mono text-slate-600 dark:text-zinc-300 truncate">
-                      {profile.email}
-                    </p>
-                  </div>
+                  <p className="text-xs font-mono text-slate-700 dark:text-zinc-200 truncate group-hover:underline">
+                    {profile.email}
+                  </p>
                 </a>
 
                 <button

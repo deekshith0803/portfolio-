@@ -30,6 +30,7 @@ export default function OwlCompanion() {
     let targetY = currentY;
     let cursorX = currentX;
     let cursorY = currentY;
+    let lastTime = performance.now();
     let frameId = 0;
 
     const updateTargetFromPoint = (clientX: number, clientY: number) => {
@@ -81,6 +82,9 @@ export default function OwlCompanion() {
         return;
       }
 
+      const dtSeconds = Math.min(Math.max((now - lastTime) / 1000, 0.001), 0.05);
+      lastTime = now;
+
       const dx = targetX - currentX;
       const dy = targetY - currentY;
       const distance = Math.hypot(dx, dy);
@@ -92,21 +96,23 @@ export default function OwlCompanion() {
       }
 
       if (distance > 0.5) {
-        currentX += dx * 0.025;
-        currentY += dy * 0.025;
+        // Frame-rate-independent slow glide (~0.018 per 60fps frame)
+        const followFactor = 1 - Math.exp(-1.15 * dtSeconds);
+        currentX += dx * followFactor;
+        currentY += dy * followFactor;
       } else {
         currentX = targetX;
         currentY = targetY;
       }
 
-      // Gentle flying bob ONLY while actively flying toward pointer/touch
-      const flyBob = moving ? Math.sin(now * 0.018) * 3.5 : 0;
+      // Gentle flying bob ONLY while actively gliding toward pointer/touch
+      const flyBob = moving ? Math.sin(now * 0.012) * 3 : 0;
 
       if (wrapperRef.current) {
         wrapperRef.current.style.transform = `translate3d(${currentX.toFixed(1)}px, ${(currentY + flyBob).toFixed(1)}px, 0)`;
       }
 
-      const tiltDeg = moving ? Math.max(-10, Math.min(10, dx * 0.09)) : 0;
+      const tiltDeg = moving ? Math.max(-8, Math.min(8, dx * 0.05)) : 0;
       if (bodyRef.current) {
         bodyRef.current.style.transform = `rotate(${tiltDeg.toFixed(2)}deg)`;
       }

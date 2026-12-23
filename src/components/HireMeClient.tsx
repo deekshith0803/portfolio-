@@ -184,49 +184,39 @@ export default function HireMeClient() {
           </p>
 
           {/* Direct Links + Copyable Email */}
-          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 mb-6">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-6">
             <a
               href={profile.linkedinProfile}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-between sm:justify-start gap-2 px-4 py-2.5 sm:py-2 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs font-medium text-slate-800 dark:text-zinc-200 hover:bg-slate-200/70 dark:hover:bg-white/[0.09] transition-colors"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+              className="inline-flex items-center justify-center w-10 h-10 sm:w-9 sm:h-9 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-[#0A66C2]/50 hover:bg-slate-200/70 dark:hover:bg-white/[0.09] transition-colors"
             >
-              <span className="inline-flex items-center gap-2">
-                <SocialIcon kind="linkedin" className="w-3.5 h-3.5" />
-                <span>LinkedIn</span>
-              </span>
-              <ArrowUpRight
-                className="w-3 h-3 text-[#0A66C2]/75"
-                aria-hidden="true"
-              />
+              <SocialIcon kind="linkedin" className="w-4 h-4" />
             </a>
 
             <a
               href={profile.githubProfile}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-between sm:justify-start gap-2 px-4 py-2.5 sm:py-2 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs font-medium text-slate-800 dark:text-zinc-200 hover:bg-slate-200/70 dark:hover:bg-white/[0.09] transition-colors"
+              aria-label="GitHub"
+              title="GitHub"
+              className="inline-flex items-center justify-center w-10 h-10 sm:w-9 sm:h-9 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/25 hover:bg-slate-200/70 dark:hover:bg-white/[0.09] transition-colors"
             >
-              <span className="inline-flex items-center gap-2">
-                <SocialIcon kind="github" className="w-3.5 h-3.5" />
-                <span>GitHub</span>
-              </span>
-              <ArrowUpRight
-                className="w-3 h-3 text-slate-500 dark:text-zinc-400"
-                aria-hidden="true"
-              />
+              <SocialIcon kind="github" className="w-4 h-4" />
             </a>
 
             <a
               href={profile.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-between sm:justify-start gap-2 px-4 py-2.5 sm:py-2 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs font-medium text-slate-800 dark:text-zinc-200 hover:bg-slate-200/70 dark:hover:bg-white/[0.09] transition-colors"
+              aria-label={`WhatsApp: ${profile.whatsappDisplay}`}
+              title="WhatsApp"
+              className="inline-flex items-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs font-mono text-slate-800 dark:text-zinc-200 hover:border-[#25D366]/50 hover:bg-slate-200/70 dark:hover:bg-white/[0.09] transition-colors"
             >
-              <span className="inline-flex items-center gap-2">
-                <SocialIcon kind="whatsapp" className="w-3.5 h-3.5" />
-                <span>WhatsApp ({profile.whatsappDisplay})</span>
-              </span>
+              <SocialIcon kind="whatsapp" className="w-4 h-4" />
+              <span>{profile.whatsappDisplay}</span>
               <ArrowUpRight
                 className="w-3 h-3 text-[#25D366]/80"
                 aria-hidden="true"
@@ -237,12 +227,12 @@ export default function HireMeClient() {
               href={profile.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-between sm:justify-start gap-2 px-4 py-2.5 sm:py-2 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs font-medium text-slate-800 dark:text-zinc-200 hover:bg-slate-200/70 dark:hover:bg-white/[0.09] transition-colors"
+              aria-label={`Instagram: ${profile.instagramHandle}`}
+              title="Instagram"
+              className="inline-flex items-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs font-mono text-slate-800 dark:text-zinc-200 hover:border-[#E4405F]/50 hover:bg-slate-200/70 dark:hover:bg-white/[0.09] transition-colors"
             >
-              <span className="inline-flex items-center gap-2">
-                <SocialIcon kind="instagram" className="w-3.5 h-3.5" />
-                <span>Instagram ({profile.instagramHandle})</span>
-              </span>
+              <SocialIcon kind="instagram" className="w-4 h-4" />
+              <span>{profile.instagramHandle}</span>
               <ArrowUpRight
                 className="w-3 h-3 text-[#E4405F]/80"
                 aria-hidden="true"
@@ -254,12 +244,11 @@ export default function HireMeClient() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Buy Me a Coffee"
-              className="inline-flex items-center justify-between sm:justify-start gap-2 px-4 py-2.5 sm:py-2 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs font-medium text-slate-800 dark:text-zinc-200 hover:border-amber-400/60 dark:hover:border-[#FFDD00]/50 hover:bg-[#FFDD00]/15 dark:hover:bg-[#FFDD00]/10 transition-colors"
+              title="Buy Me a Coffee"
+              className="inline-flex items-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs font-medium text-slate-800 dark:text-zinc-200 hover:border-amber-400/60 dark:hover:border-[#FFDD00]/50 hover:bg-[#FFDD00]/15 dark:hover:bg-[#FFDD00]/10 transition-colors"
             >
-              <span className="inline-flex items-center gap-2">
-                <SocialIcon kind="buymeacoffee" className="w-3.5 h-3.5" />
-                <span>Buy Me a Coffee</span>
-              </span>
+              <SocialIcon kind="buymeacoffee" className="w-4 h-4" />
+              <span>Buy Me a Coffee</span>
               <ArrowUpRight
                 className="w-3 h-3 text-amber-500 dark:text-[#FFDD00]"
                 aria-hidden="true"
@@ -269,9 +258,11 @@ export default function HireMeClient() {
             <div className="inline-flex items-center justify-between sm:justify-start gap-2 pl-3 pr-1.5 py-1.5 sm:py-1 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs text-slate-700 dark:text-zinc-200 min-w-0 max-w-full">
               <a
                 href={`mailto:${profile.email}`}
+                aria-label={`Email: ${profile.email}`}
+                title="Email"
                 className="inline-flex items-center gap-2 min-w-0 hover:underline"
               >
-                <SocialIcon kind="email" className="w-3.5 h-3.5 shrink-0" />
+                <SocialIcon kind="email" className="w-4 h-4 shrink-0" />
                 <span className="font-mono truncate">{profile.email}</span>
               </a>
               <button
